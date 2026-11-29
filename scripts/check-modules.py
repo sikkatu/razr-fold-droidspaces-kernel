@@ -61,7 +61,7 @@ def module_versions(path, stats=None):
         noff, nsize = secs["__version_ext_names"]
         crcs = struct.unpack_from("<%dI" % (csize // 4), d, coff)
         names = d[noff:noff + nsize].split(b"\0")
-        if names and names[-1] == b"":
+        while names and names[-1] == b"":
             names.pop()
         if len(names) != len(crcs):
             raise ValueError(f"__version_ext_names has {len(names)} names but __version_ext_crcs has {len(crcs)} CRCs")

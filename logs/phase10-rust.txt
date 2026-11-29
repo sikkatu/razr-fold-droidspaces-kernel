@@ -1,13 +1,75 @@
-# 2026-11-29T19:03:54Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# 2026-11-29T19:07:25Z  cwd=/home/de/razr-fold-droidspaces-kernel
 # $ python3 -I scripts/rust-diag.py /home/de/pristine-perf/symvers/all.symvers /home/de/ds2-perf/symvers/all.symvers stock/system_dlkm_modules stock/vendor_dlkm_modules
 symvers: pristine 20018 symbols, new 20035 symbols
-Traceback (most recent call last):
-  File "/home/de/razr-fold-droidspaces-kernel/scripts/rust-diag.py", line 136, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/home/de/razr-fold-droidspaces-kernel/scripts/rust-diag.py", line 75, in main
-    imp = cm.module_versions(ko)
-  File "/home/de/razr-fold-droidspaces-kernel/scripts/check-modules.py", line 67, in module_versions
-    raise ValueError(f"__version_ext_names has {len(names)} names but __version_ext_crcs has {len(crcs)} CRCs")
-ValueError: __version_ext_names has 232 names but __version_ext_crcs has 231 CRCs
-# exit code: 1
+
+################ 1. stock stock/system_dlkm_modules/rust_binder.ko
+imports: 231  (Rust names _R...: 79, C names: 152)
+
+--- vs pristine build: same CRC 231, DIFFERENT CRC 0, name NOT in Module.symvers 0
+
+--- vs Droidspaces build: same CRC 205, DIFFERENT CRC 23, name NOT in Module.symvers 3
+    CRC  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page8read_raw: stock 0x6916361e built 0xa4ed30e7
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task7current: stock 0x227c62ad built 0xc2b21807
+    CRC  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page3nid: stock 0x83f3da90 built 0x73982dfc
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task6policy: stock 0x1ca8eb04 built 0xc754475e
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task4euid: stock 0x0b7f78ce built 0xe9dbdbd2
+    CRC  _RNvXs3_NtCsdfZWD8DztAw_6kernel4taskNtB5_4TaskNtNtB7_5types16AlwaysRefCounted7dec_ref: stock 0x41ef4dd5 built 0x21321baf
+    CRC  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page24copy_from_user_slice_raw: stock 0xe13a623e built 0x92b765e8
+    CRC  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page9write_raw: stock 0xfcd24654 built 0xd0cf746e
+    CRC  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page13fill_zero_raw: stock 0x885debde built 0x7f6d96f1
+    CRC  _RNvMNtCsdfZWD8DztAw_6kernel8seq_fileNtB2_7SeqFile11call_printf: stock 0x3f040f58 built 0x6eb8e90b
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task10tgid_nr_ns: stock 0xb35c73d6 built 0xbdab5266
+    CRC  _RNvXs1_NtCsdfZWD8DztAw_6kernel4pageNtB5_4PageNtNtNtCs3o2tGsuHyou_4core3ops4drop4Drop4drop: stock 0xdd0cee0f built 0x939d82e6
+    CRC  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page10alloc_page: stock 0xfc01dd5a built 0x7c03512d
+    CRC  _RNvXs3_NtCsdfZWD8DztAw_6kernel4taskNtB5_4TaskNtNtB7_5types16AlwaysRefCounted7inc_ref: stock 0xa37583c9 built 0xe4b2e367
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task14signal_pending: stock 0x7da69aed built 0xf6c3deab
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task11normal_prio: stock 0x3eb944ca built 0xe545e890
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task22has_capability_noaudit: stock 0x68a94490 built 0x3f7141f0
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task13rlimit_rtprio: stock 0x3eb944ca built 0xe545e890
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task11rlimit_nice: stock 0x3eb944ca built 0xe545e890
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task26sched_setscheduler_nocheck: stock 0x8a88acf0 built 0x8aa2c8ad
+    CRC  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task13set_user_nice: stock 0xeb25219a built 0xf89358c9
+    CRC  _RNvMs5_NtNtCsdfZWD8DztAw_6kernel2fs4fileNtB5_25FileDescriptorReservation10fd_install: stock 0x2f3ab74b built 0x14e63ff9
+    CRC  _RNvMNtNtCsdfZWD8DztAw_6kernel4sync4pollNtB2_9PollTable13register_wait: stock 0x83e11acd built 0xcd4c47b8
+    MISS [Rust] _RNvXs1P_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_7rb_nodeNtNtCs3o2tGsuHyou_4core7default7Default7default   (exists in pristine build: yes)
+    MISS [Rust] _RNvXs1Q_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_7rb_rootNtNtCs3o2tGsuHyou_4core7default7Default7default   (exists in pristine build: yes)
+    MISS [C] rust_helper_from_kuid   (exists in pristine build: yes)
+
+################ 2. exported symbol names, pristine vs Droidspaces build
+Rust symbols: pristine 1629, new 1633, common 648
+C symbols only in pristine: 1, only in new: 14
+Rust names only in pristine: 981   only in new: 985
+common Rust names with a different CRC: 41   common C names with a different CRC: 0
+
+of those, differ ONLY by the impl-index disambiguator (names shifted): ~981
+truly vanished (no shifted twin): 0   truly new: 4
+  crates [names only in pristine]: bindings 981
+  crates [names only in new]: bindings 985
+  crates [same name, CRC changed]: kernel 33, bindings 8
+
+truly new Rust names (first 30):
+   + _RNvXs1K_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_8sysv_semNtNtCs3o2tGsuHyou_4core7default7Default7default
+   + _RNvXs1L_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_8sysv_shmNtNtCs3o2tGsuHyou_4core7default7Default7default
+   + _RNvXs2J_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_25task_struct__bindgen_ty_1NtNtCs3o2tGsuHyou_4core7default7Default7default
+   + _RNvXs2K_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_25task_struct__bindgen_ty_2NtNtCs3o2tGsuHyou_4core7default7Default7default
+
+truly vanished Rust names (first 30):
+
+shifted examples (pristine -> new, first 8 unique normalized):
+    _RNvXs1K_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_19kmsan_context_stateNtNtCs3o2tGsuHyou_... 
+ -> _RNvXs1M_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_19kmsan_context_stateNtNtCs3o2tGsuHyou_...
+    _RNvXs1L_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_9kmsan_ctxNtNtCs3o2tGsuHyou_4core7defau... 
+ -> _RNvXs1N_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_9kmsan_ctxNtNtCs3o2tGsuHyou_4core7defau...
+    _RNvXs1M_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_5mutexNtNtCs3o2tGsuHyou_4core7default7D... 
+ -> _RNvXs1O_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_5mutexNtNtCs3o2tGsuHyou_4core7default7D...
+    _RNvXs1N_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_10plist_headNtNtCs3o2tGsuHyou_4core7def... 
+ -> _RNvXs1P_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_10plist_headNtNtCs3o2tGsuHyou_4core7def...
+    _RNvXs1O_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_10plist_nodeNtNtCs3o2tGsuHyou_4core7def... 
+ -> _RNvXs1Q_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_10plist_nodeNtNtCs3o2tGsuHyou_4core7def...
+    _RNvXs1P_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_7rb_nodeNtNtCs3o2tGsuHyou_4core7default... 
+ -> _RNvXs1R_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_7rb_nodeNtNtCs3o2tGsuHyou_4core7default...
+    _RNvXs1Q_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_7rb_rootNtNtCs3o2tGsuHyou_4core7default... 
+ -> _RNvXs1S_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_7rb_rootNtNtCs3o2tGsuHyou_4core7default...
+    _RNvXs1R_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_14rb_root_cachedNtNtCs3o2tGsuHyou_4core... 
+ -> _RNvXs1T_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_14rb_root_cachedNtNtCs3o2tGsuHyou_4core...
+# exit code: 0

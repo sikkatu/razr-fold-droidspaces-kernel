@@ -1,4 +1,4 @@
-# 2026-11-29T19:03:51Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# 2026-11-29T19:07:23Z  cwd=/home/de/razr-fold-droidspaces-kernel
 # $ scripts/phase3-crc.sh
 vmlinux-symvers: 18181 symbols
 == vmlinux exported symbols with CRC: 18181
@@ -8,21 +8,45 @@ vmlinux-symvers: 18181 symbols
 == per-module symvers lines: 1854
 
 ################ 1. CRC check (stock .ko vs pristine build)
-modules checked: 431   fully matching: 0   with mismatches: 0   unreadable: 431
-modules with the extended table (__version_ext_*): 0; symbols read from it: 0; long names (>=56 chars) actually compared: 0
-symbols not in Module.symvers (exported by other modules, not checked): 0
-Rust names (_R...) imported but NOT exported by this kernel (would be 'Unknown symbol'): 0
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/6lowpan.ko: __version_ext_names has 30 names but __version_ext_crcs has 29 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/8021q.ko: __version_ext_names has 100 names but __version_ext_crcs has 99 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/9pnet.ko: __version_ext_names has 85 names but __version_ext_crcs has 84 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/9pnet_fd.ko: __version_ext_names has 46 names but __version_ext_crcs has 45 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/aqc111.ko: __version_ext_names has 54 names but __version_ext_crcs has 53 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/asix.ko: __version_ext_names has 99 names but __version_ext_crcs has 98 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/ax88179_178a.ko: __version_ext_names has 59 names but __version_ext_crcs has 58 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/bluetooth.ko: __version_ext_names has 239 names but __version_ext_crcs has 238 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/bsd_comp.ko: __version_ext_names has 11 names but __version_ext_crcs has 10 CRCs
-unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/btbcm.ko: __version_ext_names has 22 names but __version_ext_crcs has 21 CRCs
-(full list: /home/de/ds2-perf/symvers/crc-full.txt, 14 lines)
+modules checked: 431   fully matching: 430   with mismatches: 1   unreadable: 0
+modules with the extended table (__version_ext_*): 431; symbols read from it: 25913; long names (>=56 chars) actually compared: 60
+symbols not in Module.symvers (exported by other modules, not checked): 893
+Rust names (_R...) imported but NOT exported by this kernel (would be 'Unknown symbol'): 2
+    _RNvXs1P_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_7rb_nodeNtNtCs3o2tGsuHyou_4core7default7Default7default
+    _RNvXs1Q_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_7rb_rootNtNtCs3o2tGsuHyou_4core7default7Default7default
+
+Mismatching kernel symbols (stock CRC != built CRC), by number of affected modules:
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page8read_raw    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task7current    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page3nid    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task6policy    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task4euid    1 modules   e.g. ['rust_binder.ko']
+  _RNvXs3_NtCsdfZWD8DztAw_6kernel4taskNtB5_4TaskNtNtB7_5types16AlwaysRefCounted7dec_ref    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page24copy_from_user_slice_raw    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page9write_raw    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page13fill_zero_raw    1 modules   e.g. ['rust_binder.ko']
+  _RNvMNtCsdfZWD8DztAw_6kernel8seq_fileNtB2_7SeqFile11call_printf    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task10tgid_nr_ns    1 modules   e.g. ['rust_binder.ko']
+  _RNvXs1_NtCsdfZWD8DztAw_6kernel4pageNtB5_4PageNtNtNtCs3o2tGsuHyou_4core3ops4drop4Drop4drop    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page10alloc_page    1 modules   e.g. ['rust_binder.ko']
+  _RNvXs3_NtCsdfZWD8DztAw_6kernel4taskNtB5_4TaskNtNtB7_5types16AlwaysRefCounted7inc_ref    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task14signal_pending    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task11normal_prio    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task22has_capability_noaudit    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task13rlimit_rtprio    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task11rlimit_nice    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task26sched_setscheduler_nocheck    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task13set_user_nice    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs5_NtNtCsdfZWD8DztAw_6kernel2fs4fileNtB5_25FileDescriptorReservation10fd_install    1 modules   e.g. ['rust_binder.ko']
+  _RNvMNtNtCsdfZWD8DztAw_6kernel4sync4pollNtB2_9PollTable13register_wait    1 modules   e.g. ['rust_binder.ko']
+
+rust_binder.ko: 23 mismatches
+    _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page8read_raw: stock 0x6916361e built 0xa4ed30e7
+    _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task7current: stock 0x227c62ad built 0xc2b21807
+    _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page3nid: stock 0x83f3da90 built 0x73982dfc
+    _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task6policy: stock 0x1ca8eb04 built 0xc754475e
+    _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task4euid: stock 0x0b7f78ce built 0xe9dbdbd2
+(full list: /home/de/ds2-perf/symvers/crc-full.txt, 38 lines)
 
 ################ 2. identical files
 same sha256: 0   different: 203   stock modules not in built dist: 228
