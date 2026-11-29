@@ -1,0 +1,20 @@
+# 2026-11-29T16:37:02Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ scripts/check-config.sh /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/Image
+>> /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/Image  (2328 options set)
+  OK    SYSVIPC
+  OK    POSIX_MQUEUE
+  OK    IPC_NS
+  OK    PID_NS
+  OK    DEVTMPFS
+  OK    NETFILTER_XT_MATCH_ADDRTYPE
+  OK    USER_NS
+  OK    CGROUP_DEVICE
+  OK    IP6_NF_NAT
+  OK    IP6_NF_TARGET_MASQUERADE
+  FAIL  NETFILTER_XT_TARGET_REJECT  (absent)
+  OK    NETFILTER_XT_TARGET_LOG
+  OK    NETFILTER_XT_MATCH_RECENT
+  OK    TMPFS_POSIX_ACL
+  OK    TMPFS_XATTR
+SOME OPTIONS MISSING - do not flash
+# exit code: 1

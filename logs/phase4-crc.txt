@@ -1,0 +1,121 @@
+# 2026-11-29T16:37:04Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ scripts/phase3-crc.sh
+vmlinux-symvers: 18183 symbols
+== vmlinux exported symbols with CRC: 18183
+0x6fe9da49	system_state	vmlinux	EXPORT_SYMBOL	
+0x3239fbdb	static_key_initialized	vmlinux	EXPORT_SYMBOL	
+0xf296206e	reset_devices	vmlinux	EXPORT_SYMBOL	
+== per-module symvers lines: 1854
+
+################ 1. CRC check (stock .ko vs pristine build)
+modules checked: 431   fully matching: 35   with mismatches: 394   unreadable: 0
+symbols not in Module.symvers (exported by other modules, not checked): 891
+
+Mismatching kernel symbols (stock CRC != built CRC), by number of affected modules:
+  _dev_err                                  220 modules   e.g. ['adsp_loader_dlkm.ko', 'adsp_sleepmon.ko', 'altmode-glink.ko']
+  kmalloc_caches                            192 modules   e.g. ['8021q.ko', '9pnet.ko', '9pnet_fd.ko']
+  __kmalloc_cache_noprof                    192 modules   e.g. ['8021q.ko', '9pnet.ko', '9pnet_fd.ko']
+  _dev_info                                 103 modules   e.g. ['adsp_loader_dlkm.ko', 'adsp_sleepmon.ko', 'btpower.ko']
+  debugfs_create_dir                         75 modules   e.g. ['adsp_sleepmon.ko', 'bcl_pmic5.ko', 'bluetooth.ko']
+  debugfs_remove                             73 modules   e.g. ['adsp_sleepmon.ko', 'altmode-glink.ko', 'bluetooth.ko']
+  debugfs_create_file                        67 modules   e.g. ['adsp_sleepmon.ko', 'bcl_pmic5.ko', 'bluetooth.ko']
+  sk_skb_reason_drop                         50 modules   e.g. ['asix.ko', 'audio_pkt_dlkm.ko', 'bluetooth.ko']
+  _dev_warn                                  50 modules   e.g. ['altmode-glink.ko', 'cdc-acm.ko', 'cdc_ncm.ko']
+  put_device                                 47 modules   e.g. ['audpkt_ion_dlkm.ko', 'bluetooth.ko', 'btfmcodec.ko']
+  skb_put                                    43 modules   e.g. ['aqc111.ko', 'asix.ko', 'audio_pkt_dlkm.ko']
+  device_create                              43 modules   e.g. ['adsp_sleepmon.ko', 'audio_pkt_dlkm.ko', 'audpkt_ion_dlkm.ko']
+  trace_event_buffer_reserve                 42 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  trace_event_buffer_commit                  42 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  __trace_trigger_soft_disabled              42 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  perf_trace_run_bpf_submit                  42 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  trace_raw_output_prep                      42 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  trace_event_printf                         42 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  trace_event_reg                            42 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  trace_event_raw_init                       42 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  __alloc_skb                                36 modules   e.g. ['audio_pkt_dlkm.ko', 'bluetooth.ko', 'btfmcodec.ko']
+  regulator_enable                           35 modules   e.g. ['btpower.ko', 'camera.ko', 'cnss2.ko']
+  cdev_init                                  34 modules   e.g. ['adsp_sleepmon.ko', 'audio_pkt_dlkm.ko', 'audpkt_ion_dlkm.ko']
+  device_destroy                             34 modules   e.g. ['adsp_sleepmon.ko', 'audio_pkt_dlkm.ko', 'audpkt_ion_dlkm.ko']
+  regulator_disable                          34 modules   e.g. ['btpower.ko', 'camera.ko', 'cnss2.ko']
+  regmap_read                                33 modules   e.g. ['bcl_pmic5.ko', 'cam_aw37004.ko', 'cam_aw37004_2nd.ko']
+  dev_set_name                               32 modules   e.g. ['audio_pkt_dlkm.ko', 'bluetooth.ko', 'btfm_slim_codec.ko']
+  dev_err_probe                              32 modules   e.g. ['can-dev.ko', 'cctrng.ko', 'charger-ulog-glink.ko']
+  regmap_write                               32 modules   e.g. ['bcl_pmic5.ko', 'cam_aw37004.ko', 'cam_aw37004_2nd.ko']
+  cdev_add                                   32 modules   e.g. ['adsp_sleepmon.ko', 'audio_pkt_dlkm.ko', 'audpkt_ion_dlkm.ko']
+  param_ops_int                              31 modules   e.g. ['audio_pkt_dlkm.ko', 'cam_aw37004.ko', 'cam_aw37004_2nd.ko']
+  cdev_del                                   30 modules   e.g. ['adsp_sleepmon.ko', 'audio_pkt_dlkm.ko', 'audpkt_ion_dlkm.ko']
+  bpf_trace_run2                             29 modules   e.g. ['9pnet.ko', 'bam_dma.ko', 'camera.ko']
+  regmap_update_bits_base                    28 modules   e.g. ['camcc-chora.ko', 'gpio-aw95016.ko', 'gpucc-chora.ko']
+  skb_pull                                   27 modules   e.g. ['6lowpan.ko', 'aqc111.ko', 'ax88179_178a.ko']
+  gpio_to_desc                               27 modules   e.g. ['btpower.ko', 'cam_aw37004.ko', 'cam_aw37004_2nd.ko']
+  skb_push                                   26 modules   e.g. ['6lowpan.ko', '8021q.ko', 'aqc111.ko']
+  device_set_wakeup_capable                  26 modules   e.g. ['bm_adsp_ulog.ko', 'cnss2.ko', 'dwc3-msm.ko']
+  dev_get_regmap                             26 modules   e.g. ['bcl_pmic5.ko', 'leds-qcom-flash.ko', 'leds-qcom-lpg.ko']
+  regulator_set_voltage                      26 modules   e.g. ['btpower.ko', 'camera.ko', 'cnss2.ko']
+  dma_alloc_attrs                            25 modules   e.g. ['bam_dma.ko', 'cnss2.ko', 'dmesg_dumper.ko']
+  __pskb_pull_tail                           24 modules   e.g. ['6lowpan.ko', 'aqc111.ko', 'ax88179_178a.ko']
+  bpf_trace_run3                             24 modules   e.g. ['9pnet.ko', 'camera.ko', 'cfg80211.ko']
+  bpf_trace_run4                             24 modules   e.g. ['9pnet.ko', 'camera.ko', 'cfg80211.ko']
+  init_net                                   24 modules   e.g. ['bluetooth.ko', 'cfg80211.ko', 'cnss2.ko']
+  dma_free_attrs                             24 modules   e.g. ['bam_dma.ko', 'cnss2.ko', 'dmesg_dumper.ko']
+  consume_skb                                23 modules   e.g. ['can-dev.ko', 'can.ko', 'cdc_eem.ko']
+  device_create_file                         23 modules   e.g. ['btfmcodec.ko', 'btpower.ko', 'cdc-acm.ko']
+  device_unregister                          22 modules   e.g. ['bluetooth.ko', 'coresight.ko', 'gpr_dlkm.ko']
+  device_wakeup_enable                       22 modules   e.g. ['bm_adsp_ulog.ko', 'cnss2.ko', 'dwc3-msm.ko']
+  regulator_set_load                         22 modules   e.g. ['btpower.ko', 'camera.ko', 'cnss2.ko']
+  pm_relax                                   22 modules   e.g. ['bm_adsp_ulog.ko', 'cnss2.ko', 'dwc3-msm.ko']
+  dma_set_mask                               22 modules   e.g. ['bam_dma.ko', 'camera.ko', 'cnss2.ko']
+  dma_set_coherent_mask                      22 modules   e.g. ['bam_dma.ko', 'camera.ko', 'cnss2.ko']
+  skb_queue_tail                             21 modules   e.g. ['audio_pkt_dlkm.ko', 'bluetooth.ko', 'btfmcodec.ko']
+  pm_stay_awake                              21 modules   e.g. ['bm_adsp_ulog.ko', 'cnss2.ko', 'dwc3-msm.ko']
+  devm_regulator_get                         21 modules   e.g. ['camera.ko', 'dwc3-msm.ko', 'goodix_brl_thp.ko']
+  skb_trim                                   19 modules   e.g. ['aqc111.ko', 'ax88179_178a.ko', 'bluetooth.ko']
+  skb_dequeue                                19 modules   e.g. ['audio_pkt_dlkm.ko', 'bluetooth.ko', 'btfmcodec.ko']
+  skb_queue_purge_reason                     19 modules   e.g. ['audio_pkt_dlkm.ko', 'bluetooth.ko', 'btfmcodec.ko']
+  simple_open                                19 modules   e.g. ['bluetooth.ko', 'camera.ko', 'cpucp_log.ko']
+  gpiod_to_irq                               19 modules   e.g. ['cnss2.ko', 'goodix_brl_thp.ko', 'goodix_fod_mmi.ko']
+  kthread_create_on_node                     19 modules   e.g. ['adsp_sleepmon.ko', 'bm_adsp_ulog.ko', 'cdsprm.ko']
+  wake_up_process                            19 modules   e.g. ['adsp_sleepmon.ko', 'bm_adsp_ulog.ko', 'cdsprm.ko']
+  get_device                                 18 modules   e.g. ['audpkt_ion_dlkm.ko', 'bluetooth.ko', 'coresight.ko']
+  param_ops_bool                             18 modules   e.g. ['bluetooth.ko', 'bm_adsp_ulog.ko', 'cdc_ncm.ko']
+  bpf_trace_run1                             18 modules   e.g. ['cfg80211.ko', 'cpucp_log.ko', 'frpc-adsprpc.ko']
+  param_ops_charp                            18 modules   e.g. ['cfg80211.ko', 'kunit.ko', 'mac80211.ko']
+  of_platform_populate                       18 modules   e.g. ['adsp_sleepmon.ko', 'camera.ko', 'cdsprm.ko']
+  icc_set_bw                                 18 modules   e.g. ['camera.ko', 'cnss2.ko', 'ddr_cdev.ko']
+  dev_addr_mod                               17 modules   e.g. ['8021q.ko', 'aqc111.ko', 'asix.ko']
+  device_initialize                          17 modules   e.g. ['bluetooth.ko', 'btfmcodec.ko', 'cfg80211.ko']
+  simple_attr_open                           17 modules   e.g. ['adsp_sleepmon.ko', 'bcl_pmic5.ko', 'bluetooth.ko']
+  simple_attr_release                        17 modules   e.g. ['adsp_sleepmon.ko', 'bcl_pmic5.ko', 'bluetooth.ko']
+  param_ops_uint                             17 modules   e.g. ['camera.ko', 'can-gw.ko', 'dwc3-msm.ko']
+  device_remove_file                         17 modules   e.g. ['btfmcodec.ko', 'cdc-acm.ko', 'governor_gpubw_mon.ko']
+Traceback (most recent call last):
+  File "/home/de/razr-fold-droidspaces-kernel/scripts/check-modules.py", line 91, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/de/razr-fold-droidspaces-kernel/scripts/check-modules.py", line 81, in main
+    print(f"  {s:40} {len(ms):4} modules   e.g. {sorted(ms)[:3]}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+################ 2. identical files
+same sha256: 0   different: 203   stock modules not in built dist: 228
+first different:
+qmi_helpers.ko
+phy-msm-snps-hs.ko
+msm_show_resume_irq.ko
+sys_pm_vx.ko
+qti-fixed-regulator.ko
+drm_display_helper.ko
+msm_memshare.ko
+qpace_drv.ko
+qcom-i2c-pmic.ko
+phy-qcom-eusb2-repeater.ko
+
+################ 3. vermagic
+/home/de/razr-fold-droidspaces-kernel/stock/vendor_dlkm_modules/qmi_helpers.ko
+vermagic=6.12.38-android16-5-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+/home/de/ds-perf/dist/qmi_helpers.ko
+vermagic=6.12.38-android16-5-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+
+(config comparison moved to scripts/phase3b.sh)
+# exit code: 0
