@@ -8,6 +8,6 @@
 set -euo pipefail
 STOCK="${1:?stock BTF file}"; BUILT="${2:?built vmlinux with DWARF/BTF}"
 command -v pahole >/dev/null || { echo "pahole not installed (package: dwarves)"; exit 2; }
-dump() { pahole -C task_struct "$1" 2>/dev/null | grep -E '^\s+[a-z].*;\s+/\*' | sed -E 's/\s+/ /g' | awk '{print}' ; }
+dump() { pahole -C task_struct "$1" 2>/dev/null | grep -E '^\s+[a-z].*;\s+/\*' | sed -E 's/\s+/ /g; s/ __attribute__\(\(__aligned__\([0-9]+\)\)\)//g' ; }
 diff <(dump "$STOCK") <(dump "$BUILT") && echo "task_struct layout IDENTICAL to stock" \
   || { echo "!! task_struct layout differs (see diff above). Members after the first difference moved."; exit 1; }

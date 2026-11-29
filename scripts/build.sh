@@ -39,8 +39,18 @@ if [ "${DROIDSPACES:-1}" = "1" ]; then
 		echo 'EXPORT_SYMBOL(put_ipc_ns);' >> "$KP/common/ipc/namespace.c"
 	grep -q 'EXPORT_SYMBOL(init_ipc_ns)' "$KP/common/ipc/msgutil.c" || \
 		echo 'EXPORT_SYMBOL(init_ipc_ns);' >> "$KP/common/ipc/msgutil.c"
-	grep -q 'droidspaces: sysvsem/sysvshm relocated' "$KP/common/include/linux/sched.h" || \
-		patch -p1 -d "$KP/common" < "$HARNESS_DIR/patches/droidspaces/task_struct-sysvipc-kabi.patch"
+	# DS_KABI=ds (default): upstream Droidspaces patch (fits in the 28-byte hole before task_struct.se).
+	# DS_KABI=reloc: sysvsem/sysvshm moved into the reserved slots as plain members.
+	# DS_KABI=use: same slots through ANDROID_KABI_USE (also keeps the kABI type description unchanged).
+	# Try "use" if scripts/check-modules.py reports CRC mismatches caused by task_struct.
+	case "${DS_KABI:-ds}" in
+		reloc) KP_PATCH=task_struct-sysvipc-kabi.patch ;;
+		use)   KP_PATCH=task_struct-sysvipc-kabi-use.patch ;;
+		ds)    KP_PATCH=droidspaces-upstream-6.12-sysvipc.patch ;;   # the patch the Droidspaces docs name for GKI 6.12+
+		*) echo "DS_KABI must be reloc, use or ds"; exit 1 ;;
+	esac
+	grep -qE 'droidspaces: sysvsem/sysvshm|__kabi_ignored_0' "$KP/common/include/linux/sched.h" || \
+		patch -p1 -d "$KP/common" < "$HARNESS_DIR/patches/droidspaces/$KP_PATCH"
 	# OPT-IN ONLY: force-load stock modules despite CRC mismatch. Dangerous; off by default.
 	if [ "${FORCE_LOAD_MODULES:-0}" = "1" ]; then
 		VER="$KP/common/kernel/module/version.c"
