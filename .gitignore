@@ -1,0 +1,6 @@
+kernel_platform/
+out/
+*.img
+*.tar.gz
+*.log
+stock/

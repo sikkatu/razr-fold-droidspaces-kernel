@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Motorola razr fold 2026 (blanc / SM8845 canoe), build W3WBS36.36-123-2-1.
+  Base tree: AOSP GKI manifest (android16-6.12-2025-09_r15, same ACK base as the 48-5 build per
+  kernel-msm/android/ACK_SHA). This local manifest overlays Motorola's published source, pinned to
+  the immutable tag MMI-W3WBS36.36-123-2-1 (published 2026-11-25 in response to
+  MotorolaMobilityLLC/kernel-msm#906).
+
+  EXCEPTION: kernel_platform-build-kernel (Motorola's Kleaf fork) has no tag for this build; its
+  newest blanc tag is MMI-W3WB36.36-48-5, so that one project stays on 48-5.
+  scripts/verify-tags.sh re-checks every revision below against GitHub.
+
+  Derived from zorrobyte/razr-fold-2026-kernel-build (manifests/moto-canoe.xml).
+-->
+<manifest>
+  <remote name="moto" fetch="https://github.com/MotorolaMobilityLLC" />
+
+  <!-- override AOSP pristine GKI with Moto's patched common (+1116 commits) -->
+  <remove-project name="kernel/common" />
+  <project remote="moto" name="kernel-common" path="common" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+
+  <!-- Moto's kleaf fork (has build_kernel_product.sh, which generates soc-repo/moto_product.bzl,
+       plus Moto's defconfig_fragment / search_and_cp_output tweaks the canoe target relies on).
+       Overrides AOSP's build/kernel (name kernel/build). -->
+  <remove-project name="kernel/build" />
+  <project remote="moto" name="kernel_platform-build-kernel" path="build/kernel" revision="refs/tags/MMI-W3WB36.36-48-5">
+    <!-- these linkfiles were on AOSP's kernel/build; overriding the project dropped them.
+         They create the workspace-root bazel wrapper (tools/bazel) + bzlmod files. Required. -->
+    <linkfile src="kleaf/bazel.sh" dest="tools/bazel" />
+    <linkfile src="kleaf/bzlmod/bazel.MODULE.bazel" dest="MODULE.bazel" />
+    <linkfile src="kleaf/bzlmod/bazel.WORKSPACE.bzlmod" dest="WORKSPACE.bzlmod" />
+  </project>
+
+  <!-- build-infra + bzlmod deps Moto forked that the AOSP base does NOT provide at these paths.
+       android_build.bzl loads //build/bazel_common_rules/dist, and bzlmod resolves modules offline
+       from the vendored bazel-central-registry, so these are required (verified missing in-tree). -->
+  <project remote="moto" name="kernel_platform-build-bazel_common_rules" path="build/bazel_common_rules" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel_platform-external-bazelbuild-platforms" path="external/bazelbuild/platforms" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel_platform-external-bazelbuild-rules_cc" path="external/bazelbuild/rules_cc" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel_platform-external-bazelbuild-rules_license" path="external/bazelbuild/rules_license" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel_platform-external-bazelbuild-rules_pkg" path="external/bazelbuild/rules_pkg" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel_platform-external-bazelbuild-rules_python" path="external/bazelbuild/rules_python" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel_platform-external-bazelbuild-rules_shell" path="external/bazelbuild/rules_shell" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel_platform-external-bazelbuild-bazel-central-registry" path="external/bazelbuild/bazel-central-registry" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel_platform-external-bazel-contrib-bazel_features" path="external/bazel-contrib/bazel_features" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <!-- QCOM's patched device-tree-compiler; soc-repo/bazel.WORKSPACE expects it at external/qcom-dtc
+       (distinct from AOSP's external/dtc). Needed by //soc-repo:canoe_perf_dtc_dist. -->
+  <project remote="moto" name="kernel-external-dtc" path="external/qcom-dtc" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+
+  <!-- SoC kernel (build driver lives here: soc-repo/build_with_bazel.py) -->
+  <project remote="moto" name="kernel-msm" path="soc-repo" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+
+  <!-- main device tree: Moto relocated it INSIDE soc-repo (verified: msm_kernel_extensions.bzl) -->
+  <project remote="moto" name="kernel-devicetree" path="soc-repo/arch/arm64/boot/dts/vendor" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+
+  <!-- QCOM vendor kernel modules -> vendor/qcom/opensource/<name> -->
+  <project remote="moto" name="vendor-qcom-opensource-audio-kernel" path="vendor/qcom/opensource/audio-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-bt-kernel" path="vendor/qcom/opensource/bt-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-dsp-kernel" path="vendor/qcom/opensource/dsp-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-eva-kernel" path="vendor/qcom/opensource/eva-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-graphics-kernel" path="vendor/qcom/opensource/graphics-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-securemsm-kernel" path="vendor/qcom/opensource/securemsm-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-spu-kernel" path="vendor/qcom/opensource/spu-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-synx-kernel" path="vendor/qcom/opensource/synx-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-camera-kernel" path="vendor/qcom/opensource/camera-kernel" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+
+  <!-- WLAN (nested under wlan/) -->
+  <project remote="moto" name="vendor-qcom-opensource-wlan-platform"          path="vendor/qcom/opensource/wlan/platform"          revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-wlan-qcacld-3.0"        path="vendor/qcom/opensource/wlan/qcacld-3.0"        revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="vendor-qcom-opensource-wlan-qca-wifi-host-cmn" path="vendor/qcom/opensource/wlan/qca-wifi-host-cmn" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+
+  <!-- subsystem device trees -> vendor/qcom/opensource/<x>-devicetree -->
+  <project remote="moto" name="kernel-audio-devicetree" path="vendor/qcom/opensource/audio-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-bt-devicetree" path="vendor/qcom/opensource/bt-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-data-devicetree" path="vendor/qcom/opensource/data-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-display-devicetree" path="vendor/qcom/opensource/display-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-dsp-devicetree" path="vendor/qcom/opensource/dsp-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-eSE-devicetree" path="vendor/qcom/opensource/eSE-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-mm-devicetree" path="vendor/qcom/opensource/mm-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-nfc-devicetree" path="vendor/qcom/opensource/nfc-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-video-devicetree" path="vendor/qcom/opensource/video-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-camera-devicetree" path="vendor/qcom/opensource/camera-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-wlan-devicetree" path="vendor/qcom/opensource/wlan/wlan-devicetree" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+
+  <!-- techpack driver stacks -->
+  <project remote="moto" name="kernel-msm-5.4-techpack-display" path="vendor/qcom/opensource/display-drivers" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+  <project remote="moto" name="kernel-msm-techpack-dataipa"     path="vendor/qcom/opensource/dataipa"         revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+
+  <!-- Motorola kernel modules -->
+  <project remote="moto" name="motorola-kernel-modules" path="motorola/kernel/modules" revision="refs/tags/MMI-W3WBS36.36-123-2-1" />
+</manifest>
