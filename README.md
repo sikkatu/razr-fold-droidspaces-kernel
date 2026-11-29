@@ -28,8 +28,9 @@ The picture above is an illustration of the goal. What works today is listed rig
 | ✅ | The Droidspaces build keeps that: **431 of 431** match, `rust_binder.ko` 231 of 231 imports match, 0 differences in Rust symbol CRCs. |
 | ✅ | Boots on the phone with `fastboot boot`: the same **535 modules** load as on the stock kernel. APatch root works on it. |
 | ✅ | `droidspaces check` finds every MUST HAVE and RECOMMENDED feature. |
-| ⚠️ | **Open problem:** a Debian 13 container started from the Droidspaces app dies right after its init is executed (details and what was ruled out in [Known issue](#12-known-issue-the-container-exits-right-after-start)). |
-| ⚠️ | The author has not flashed this kernel permanently yet. The verified way to use it is the one-shot `fastboot boot`. |
+| ✅ | Flashed permanently on the author's phone: after a normal reboot, a Debian 13 container and its terminal run from the Droidspaces app. **Install the kernel permanently and reboot before the first container start** (see [section 12](#12-if-the-container-exits-right-after-start)). |
+| ✅ | Checked inside the Debian 13 container: `systemctl is-system-running` = `running` with no failed units, SysV shared memory and semaphores can be created and removed, overlayfs and cgroup v2 are present. |
+| ✅ | Docker 26.1.5 (`docker.io` from Debian 13) runs inside the container with the `overlay2` storage driver on cgroup v2, and `docker run hello-world` works. Docker warns that memory, CPU and IO limits are unavailable: the cgroup controllers are not delegated into the container, so `--memory` and `--cpus` do not limit anything. |
 
 ## Contents
 
@@ -44,7 +45,7 @@ The picture above is an illustration of the goal. What works today is listed rig
 9. [Part F: make it permanent, and roll back](#9-part-f-make-it-permanent-and-roll-back)
 10. [Build options](#10-build-options)
 11. [What the verification scripts check](#11-what-the-verification-scripts-check)
-12. [Known issue: the container exits right after start](#12-known-issue-the-container-exits-right-after-start)
+12. [If the container exits right after start](#12-if-the-container-exits-right-after-start)
 13. [Troubleshooting](#13-troubleshooting)
 14. [Repository layout](#14-repository-layout)
 15. [Open points](#15-open-points)
@@ -105,7 +106,7 @@ the module has CRCs, and Android's first-stage init finds the module directory b
 | C | Pristine build and CRC reference, Droidspaces build, verification | build machine | 1 to several hours |
 | D | `fastboot boot` test, patch with APatch, root check | phone + computer | 20 min |
 | E | Install Droidspaces, run `droidspaces check` | phone | 10 min |
-| F | Optional: flash permanently, or roll back | phone + computer | 5 min |
+| F | Flash permanently (needed for Droidspaces), or roll back | phone + computer | 5 min |
 
 ## 4. Part A: prepare the phone and collect the stock files
 
@@ -334,8 +335,9 @@ repeat D2's last two lines after every reboot, or make it permanent in Part F.
 
 **E1. Install the app.** Download the APK from the
 [Droidspaces releases](https://github.com/ravindu644/Droidspaces-OSS/releases), install it, grant root, and let it
-install its backend (it goes to `/data/local/Droidspaces`). If the app asks to reboot, decline for now: a reboot drops
-the temporary kernel from D2.
+install its backend (it goes to `/data/local/Droidspaces`). The app then asks for a **reboot, and the reboot is
+required**: without it containers exit right after start (section 12). A reboot drops the temporary `fastboot boot` kernel
+from D2, so do Part F first, then reboot, then continue with E2.
 
 **E2. Check the kernel features.** Termux does not have `droidspaces` on its PATH, so use the full path:
 
@@ -361,13 +363,13 @@ systemctl is-system-running            # running (or degraded)
 ipcmk -M 4096; ipcmk -S 1; ipcs -m -s  # SysV IPC works, which Droidspaces requires
 ```
 
-After that Docker installs as on any Debian. **Today E3 fails on the author's phone**, see
-[Known issue](#12-known-issue-the-container-exits-right-after-start).
+After that Docker installs as on any Debian.
 
 ## 9. Part F: make it permanent, and roll back
 
-Do this only after Part D passed and you hold the backup from A2. **This step has not been done by the author yet**;
-the verified path is `fastboot boot`.
+Do this only after Part D passed and you hold the backup from A2. The author did exactly this (the APatch-patched image
+flashed to the active slot, then a reboot) and the phone runs it with Droidspaces working. **It is also a prerequisite for
+Droidspaces**: do it before the first container start.
 
 **F1. Flash the patched image to the active slot only.**
 
@@ -423,10 +425,10 @@ stock modules, 4 first Droidspaces build (with `CGROUP_DEVICE`: 394 of 431 misma
 analysis, 7 build without `CGROUP_DEVICE` (1 mismatch left), 8 ABI and binder facts, 9 boot image headers, 10 extended
 modversions and the `rust_binder.ko` diagnosis, 11 the final build with `rust-compat.py` (0 mismatches).
 
-## 12. Known issue: the container exits right after start
+## 12. If the container exits right after start
 
-**Symptom.** In the Droidspaces app a Debian 13 container reports "started with PID …", and a few milliseconds later it is
-gone. `droidspaces enter` says the container is not running. `Logs/debian/log` ends with:
+**Symptom.** In the Droidspaces app a container reports "started with PID …", and a few milliseconds later it is gone.
+`droidspaces enter` says it is not running. `Logs/<name>/log` ends with:
 
 ```
 Booting 'debian' (init: /sbin/init)...
@@ -435,22 +437,19 @@ Container 'debian' is running in background.
 [monitor] Detected container SHUTDOWN (exit: 1)        <- about 14 ms later
 ```
 
-and `Logs/debian/console` stays empty.
+and `Logs/<name>/console` stays empty.
 
-**Ruled out so far.**
+**Fix.** Install the kernel permanently (Part F) and **reboot the phone** after the Droidspaces backend is installed, as the
+app asks. On the author's phone the containers exited exactly like this while the kernel was only loaded with
+`fastboot boot` and the app's reboot request had been declined. After the permanent flash and a normal reboot, a Debian 13
+container and its terminal worked. The exact reason was not isolated, so treat the reboot as required.
 
-- The rootfs image is intact: `/sbin/init` → `systemd`, `ld-linux-aarch64.so.1` and the libraries are present, and the ext4
-  image mounts cleanly.
-- The kernel log has no panic, OOM or related error at that time, and `droidspaces check` passes.
-- In the Droidspaces source (`src/boot/init.c`), a failed `execve` of init is always logged. Nothing is logged, so the init
-  was executed and then ended within milliseconds.
-
-**What is not known yet.** The monitor (`src/monitor/monitor.c`) turns *any* death of init by a signal other than SIGHUP
-into exit status 1. So "exit: 1" can mean a normal exit with code 1 **or** init being killed (for example by a seccomp
-filter, SIGSEGV or SIGILL). The next measurements are the exit status of the same rootfs's `/bin/sh` and `systemd`
-run with a plain `chroot` on the host (no Droidspaces), and a container from another distribution for comparison.
-If you hit the same, please open an issue with `/data/local/Droidspaces/Logs/<name>/log` attached. This section will be
-updated when the cause is found.
+**Ruled out while it was failing** (useful if you see the same symptom after rebooting): the rootfs image was intact
+(`/sbin/init` → `systemd`, the dynamic loader and libraries present, the ext4 image mounted cleanly), the kernel log had no
+panic or OOM, and `droidspaces check` passed. In the Droidspaces source a failed `execve` of init is always logged, and
+nothing was, so init had been executed and then ended within milliseconds. Note that Droidspaces (`src/monitor/monitor.c`)
+reports "exit: 1" both for a real exit code 1 and for init being killed by any signal other than SIGHUP. If the problem
+persists after a reboot, open an issue and attach `/data/local/Droidspaces/Logs/<name>/log`.
 
 ## 13. Troubleshooting
 
@@ -468,7 +467,7 @@ updated when the cause is found.
 | APatch manager shows "not installed" after D1 | Normal on the unpatched test kernel. Do D2. |
 | Bootloop after a permanent flash | F2: flash the backup from A2. |
 | `droidspaces: inaccessible or not found` in Termux | Use `/data/local/Droidspaces/bin/droidspaces`. |
-| Container exits at once | See [Known issue](#12-known-issue-the-container-exits-right-after-start). |
+| Container exits at once | See [section 12](#12-if-the-container-exits-right-after-start). |
 
 ## 14. Repository layout
 
@@ -494,7 +493,7 @@ updated when the cause is found.
 - The manifest does not yet include `vendor-qcom-opensource-data-kernel`, which Motorola did tag for this build.
 - 890 imports of the stock modules point at symbols exported by other stock modules, not by the kernel, so their CRCs cannot
   be compared statically. The boot test (same 535 modules as stock) covers them.
-- Docker inside a container on this kernel is unverified (it depends on the open problem above).
+- Docker resource limits (`--memory`, `--cpus`) do not work inside the container because cgroup controllers are not delegated to it. Plain containers and networking work.
 
 ## 16. Credits
 

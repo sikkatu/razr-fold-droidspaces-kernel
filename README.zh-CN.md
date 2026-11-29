@@ -28,8 +28,9 @@
 | ✅ | 带 Droidspaces 的构建保持了这一点：**431/431** 匹配，`rust_binder.ko` 的 231 个导入全部匹配，Rust 符号 CRC 差异为 0。 |
 | ✅ | 通过 `fastboot boot` 可在手机上启动：加载的模块与原厂内核相同，共 **535 个**。APatch root 可正常使用。 |
 | ✅ | `droidspaces check` 找到了所有 MUST HAVE 和 RECOMMENDED 功能。 |
-| ⚠️ | **未解决的问题：** 在 Droidspaces 应用中启动的 Debian 13 容器，在其 init 被执行后立即退出（详情以及已排除的原因见[已知问题](#known-issue)）。 |
-| ⚠️ | 作者尚未将此内核永久刷入手机。经过验证的使用方式是一次性的 `fastboot boot`。 |
+| ✅ | 已在作者的手机上永久刷入：正常重启后，Droidspaces 应用中的 Debian 13 容器及其终端可以运行。**请先永久安装内核并重启，再首次启动容器**（见[第 12 节](#known-issue)）。 |
+| ✅ | 已在 Debian 13 容器内检查：`systemctl is-system-running` 为 `running`，没有失败的单元；SysV 共享内存和信号量可以创建和删除；overlayfs 和 cgroup v2 均存在。 |
+| ✅ | Docker 26.1.5（Debian 13 的 `docker.io`）可在容器内运行，存储驱动为 cgroup v2 上的 `overlay2`，`docker run hello-world` 成功。Docker 警告内存、CPU 和 IO 限制不可用：cgroup 控制器没有委派到容器内，因此 `--memory` 和 `--cpus` 不会产生限制。 |
 
 ## 目录
 
@@ -44,7 +45,7 @@
 9. [F 部分：永久刷入与回滚](#part-f)
 10. [构建选项](#build-options)
 11. [验证脚本检查什么](#verification)
-12. [已知问题：容器启动后立即退出](#known-issue)
+12. [如果容器启动后立即退出](#known-issue)
 13. [故障排查](#troubleshooting)
 14. [仓库结构](#layout)
 15. [未决事项](#open-points)
@@ -106,7 +107,7 @@ SysV IPC、IPC 与 PID 命名空间、devtmpfs、POSIX 消息队列，以及几�
 | C | 纯净构建作为 CRC 基准、带 Droidspaces 的构建、验证 | 构建机器 | 1 小时到数小时 |
 | D | `fastboot boot` 测试、用 APatch 打补丁、检查 root | 手机 + 电脑 | 20 分钟 |
 | E | 安装 Droidspaces，运行 `droidspaces check` | 手机 | 10 分钟 |
-| F | 可选：永久刷入或回滚 | 手机 + 电脑 | 5 分钟 |
+| F | 永久刷入（Droidspaces 需要）或回滚 | 手机 + 电脑 | 5 分钟 |
 
 <a id="part-a"></a>
 ## 4. A 部分：准备手机并收集原厂文件
@@ -328,7 +329,7 @@ adb wait-for-device; adb shell 'su -c "id; uname -r; grep -cE . /proc/modules"'
 ## 8. E 部分：安装并检查 Droidspaces
 
 **E1. 安装应用。** 从 [Droidspaces 发布页](https://github.com/ravindu644/Droidspaces-OSS/releases)下载 APK，安装，授予 root，
-并让它安装后端（后端位于 `/data/local/Droidspaces`）。如果应用要求重启，暂时不要同意：重启会丢掉 D2 中的临时内核。
+并让它安装后端（后端位于 `/data/local/Droidspaces`）。随后应用会要求**重启，并且必须重启**：不重启的话，容器启动后会立即退出（见第 12 节）。重启会丢掉 D2 中用 `fastboot boot` 加载的临时内核，所以请先完成 F 部分，再重启，然后继续 E2。
 
 **E2. 检查内核功能。** Termux 的 PATH 中没有 `droidspaces`，所以请使用完整路径：
 
@@ -354,12 +355,12 @@ systemctl is-system-running            # running（或 degraded）
 ipcmk -M 4096; ipcmk -S 1; ipcs -m -s  # SysV IPC 可用，这是 Droidspaces 的要求
 ```
 
-之后可以像在任何 Debian 上一样安装 Docker。**目前 E3 在作者的手机上失败**，见[已知问题](#known-issue)。
+之后可以像在任何 Debian 上一样安装 Docker。
 
 <a id="part-f"></a>
 ## 9. F 部分：永久刷入与回滚
 
-只有在 D 部分通过并且持有 A2 的备份之后才做这一步。**作者尚未执行这一步**；经过验证的方式是 `fastboot boot`。
+只有在 D 部分通过并且持有 A2 的备份之后才做这一步。作者正是这样做的（把 APatch 打过补丁的镜像刷入当前槽位，然后重启），手机现在运行正常，Droidspaces 可用。**这也是使用 Droidspaces 的前提**：请在首次启动容器之前完成。
 
 **F1. 只把打过补丁的镜像刷入当前槽位。**
 
@@ -416,10 +417,10 @@ OTA 更新后，手机会替换自己的内核和模块，此时本仓库不再�
 事实，9 boot 镜像头，10 扩展 modversions 与 `rust_binder.ko` 诊断，11 带 `rust-compat.py` 的最终构建（0 个不匹配）。
 
 <a id="known-issue"></a>
-## 12. 已知问题：容器启动后立即退出
+## 12. 如果容器启动后立即退出
 
-**现象。** 在 Droidspaces 应用中，Debian 13 容器提示 "started with PID …"，几毫秒后进程就消失了。`droidspaces enter` 提示容器没有运行。
-`Logs/debian/log` 的结尾是：
+**现象。** 在 Droidspaces 应用中，容器提示 "started with PID …"，几毫秒后进程就消失了。`droidspaces enter` 提示容器没有运行。
+`Logs/<名称>/log` 的结尾是：
 
 ```
 Booting 'debian' (init: /sbin/init)...
@@ -428,20 +429,17 @@ Container 'debian' is running in background.
 [monitor] Detected container SHUTDOWN (exit: 1)        <- 约 14 毫秒之后
 ```
 
-并且 `Logs/debian/console` 始终为空。
+并且 `Logs/<名称>/console` 始终为空。
 
-**目前已排除的原因。**
+**解决办法。** 永久安装内核（F 部分），并在安装完 Droidspaces 后端后**按应用的要求重启手机**。在作者的手机上，当内核只是通过
+`fastboot boot` 加载、并且拒绝了应用的重启请求时，容器正是这样退出的。永久刷入并正常重启之后，Debian 13 容器及其终端都能正常工作。
+确切原因没有被单独定位出来，所以请把重启视为必须步骤。
 
-- rootfs 镜像完好：`/sbin/init` → `systemd`、`ld-linux-aarch64.so.1` 和各个库都在，ext4 镜像能正常挂载。
-- 此时的内核日志里没有 panic、OOM 或相关错误，并且 `droidspaces check` 通过。
-- 在 Droidspaces 源码（`src/boot/init.c`）中，init 的 `execve` 失败总会写入日志。这里没有任何记录，说明 init 已被执行，
-  随后在几毫秒内结束。
-
-**目前尚不清楚的部分。** 监视器（`src/monitor/monitor.c`）会把 init 被除 SIGHUP 以外的任何信号终止的情况都转换成退出状态 1。
-所以 "exit: 1" 既可能是以代码 1 正常退出，**也可能**是 init 被杀死（例如被 seccomp 过滤器、SIGSEGV 或 SIGILL 杀死）。
-下一步的测量是：在宿主机上不通过 Droidspaces，直接用 `chroot` 运行同一个 rootfs 里的 `/bin/sh` 和 `systemd` 并查看退出状态，
-再启动另一个发行版的容器做对比。如果你遇到同样的问题，请提交 issue 并附上
-`/data/local/Droidspaces/Logs/<名称>/log`。找到原因后会更新本节。
+**故障期间已排除的原因**（如果重启后仍出现同样现象，这些信息有用）：rootfs 镜像完好（`/sbin/init` → `systemd`，动态加载器和库都在，
+ext4 镜像能正常挂载），内核日志里没有 panic 或 OOM，`droidspaces check` 也通过。在 Droidspaces 源码中，init 的 `execve` 失败总会写入日志，
+而这里没有任何记录，说明 init 已被执行，随后在几毫秒内结束。注意，Droidspaces（`src/monitor/monitor.c`）对真正的退出码 1，
+以及 init 被除 SIGHUP 以外的任何信号杀死，都会报告 "exit: 1"。如果重启后问题依旧，请提交 issue 并附上
+`/data/local/Droidspaces/Logs/<名称>/log`。
 
 <a id="troubleshooting"></a>
 ## 13. 故障排查
@@ -460,7 +458,7 @@ Container 'debian' is running in background.
 | D1 之后 APatch 管理器显示"未安装" | 在未打补丁的测试内核上这是正常的。执行 D2。 |
 | 永久刷入后 bootloop | F2：刷回 A2 的备份。 |
 | Termux 中提示 `droidspaces: inaccessible or not found` | 使用 `/data/local/Droidspaces/bin/droidspaces`。 |
-| 容器立即退出 | 见[已知问题](#known-issue)。 |
+| 容器立即退出 | 见[第 12 节](#known-issue)。 |
 
 <a id="layout"></a>
 ## 14. 仓库结构
@@ -488,7 +486,7 @@ Container 'debian' is running in background.
 - 清单中尚未包含 `vendor-qcom-opensource-data-kernel`，而 Motorola 实际上已为这一版本打了标签。
 - 原厂模块有 890 个导入指向由其他原厂模块（而非内核）导出的符号，因此无法静态比较它们的 CRC。启动测试（与原厂相同的 535 个模块）
   覆盖了这部分。
-- 在此内核上的容器内运行 Docker 尚未验证（取决于上面的未决问题）。
+- 容器内 Docker 的资源限制（`--memory`、`--cpus`）无效，因为 cgroup 控制器没有委派到容器内。普通容器和网络可以正常工作。
 
 <a id="credits"></a>
 ## 16. 致谢
