@@ -1,0 +1,90 @@
+# 2026-11-29T16:42:38Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash -c 
+echo "== stable flag"; grep -rn "GENDWARFKSYMS_STABLE\|gendwarfksyms" ~/kp-canoe/kernel_platform/build/kernel/kleaf ~/kp-canoe/kernel_platform/common/BUILD.bazel 2>/dev/null | head -20
+echo "== structs that differ: pristine vs droidspaces"
+pahole -s ~/pristine-perf/dist/vmlinux | sort > /tmp/p.txt
+pahole -s ~/ds-perf/dist/vmlinux | sort > /tmp/d.txt
+diff /tmp/p.txt /tmp/d.txt | head -80
+== stable flag
+== structs that differ: pristine vs droidspaces
+2716a2717,2733
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+> arch_uprobe	48	1
+4265a4283,4296
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+> bdi_writeback	824	1
+5871a5903,5916
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+> bio	160	4
+7243a7289,7302
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+> bpf_attr	152	0
+7388a7448,7450
+> bpf_cgroup_storage	104	0
+> bpf_cgroup_storage	104	0
+> bpf_cgroup_storage	104	0
+8654a8717,8730
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+> bpf_iter_aux_info	32	0
+# exit code: 0
