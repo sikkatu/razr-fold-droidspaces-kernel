@@ -4,7 +4,7 @@
 Do not flash anything built from it until all three checks below pass.
 
 Source: Motorola's published tag `MMI-W3WBS36.36-123-2-1` (kernel-msm issue #906).
-Build helpers derive from zorrobyte/razr-fold-2026-kernel-build (credit to that author).
+Build helpers derive from https://github.com/zorrobyte/razr-fold-2026-kernel-build (credit to that author).
 
 ## What it does
 Builds Motorola's own kernel tree for this exact build with the options Droidspaces needs
