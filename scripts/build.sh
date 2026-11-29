@@ -84,7 +84,6 @@ grep -qxF "soc-repo/bazel-cache" "$BZI" || echo "soc-repo/bazel-cache" >> "$BZI"
 # correct BUILD.bazel (version_gen_header genrule; fdtget/fdtput/fdtdump/fdtoverlay — matching the
 # actual sources). Use our vendored copy of that as the build_file, and remove the source's BUILD.bazel
 # so the repo rule's readdir doesn't collide with the build_file symlink ("File exists").
-HARNESS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cp -f "$HARNESS_DIR/configs/qcom-dtc-BUILD.bazel" "$KP/soc-repo/BUILD.dtc"
 rm -f "$KP/external/qcom-dtc/BUILD.bazel"
 
