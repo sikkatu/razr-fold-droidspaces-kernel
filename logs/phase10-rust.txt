@@ -1,0 +1,13 @@
+# 2026-11-29T19:03:54Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ python3 -I scripts/rust-diag.py /home/de/pristine-perf/symvers/all.symvers /home/de/ds2-perf/symvers/all.symvers stock/system_dlkm_modules stock/vendor_dlkm_modules
+symvers: pristine 20018 symbols, new 20035 symbols
+Traceback (most recent call last):
+  File "/home/de/razr-fold-droidspaces-kernel/scripts/rust-diag.py", line 136, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/de/razr-fold-droidspaces-kernel/scripts/rust-diag.py", line 75, in main
+    imp = cm.module_versions(ko)
+  File "/home/de/razr-fold-droidspaces-kernel/scripts/check-modules.py", line 67, in module_versions
+    raise ValueError(f"__version_ext_names has {len(names)} names but __version_ext_crcs has {len(crcs)} CRCs")
+ValueError: __version_ext_names has 232 names but __version_ext_crcs has 231 CRCs
+# exit code: 1

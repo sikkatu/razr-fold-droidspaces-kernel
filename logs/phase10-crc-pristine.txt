@@ -1,0 +1,48 @@
+# 2026-11-29T19:03:47Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ scripts/phase3-crc.sh
+vmlinux-symvers: 18164 symbols
+== vmlinux exported symbols with CRC: 18164
+0x6fe9da49	system_state	vmlinux	EXPORT_SYMBOL	
+0x3239fbdb	static_key_initialized	vmlinux	EXPORT_SYMBOL	
+0xf296206e	reset_devices	vmlinux	EXPORT_SYMBOL	
+== per-module symvers lines: 1854
+
+################ 1. CRC check (stock .ko vs pristine build)
+modules checked: 431   fully matching: 0   with mismatches: 0   unreadable: 431
+modules with the extended table (__version_ext_*): 0; symbols read from it: 0; long names (>=56 chars) actually compared: 0
+symbols not in Module.symvers (exported by other modules, not checked): 0
+Rust names (_R...) imported but NOT exported by this kernel (would be 'Unknown symbol'): 0
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/6lowpan.ko: __version_ext_names has 30 names but __version_ext_crcs has 29 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/8021q.ko: __version_ext_names has 100 names but __version_ext_crcs has 99 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/9pnet.ko: __version_ext_names has 85 names but __version_ext_crcs has 84 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/9pnet_fd.ko: __version_ext_names has 46 names but __version_ext_crcs has 45 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/aqc111.ko: __version_ext_names has 54 names but __version_ext_crcs has 53 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/asix.ko: __version_ext_names has 99 names but __version_ext_crcs has 98 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/ax88179_178a.ko: __version_ext_names has 59 names but __version_ext_crcs has 58 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/bluetooth.ko: __version_ext_names has 239 names but __version_ext_crcs has 238 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/bsd_comp.ko: __version_ext_names has 11 names but __version_ext_crcs has 10 CRCs
+unreadable: /home/de/razr-fold-droidspaces-kernel/stock/system_dlkm_modules/btbcm.ko: __version_ext_names has 22 names but __version_ext_crcs has 21 CRCs
+(full list: /home/de/pristine-perf/symvers/crc-full.txt, 14 lines)
+
+################ 2. identical files
+same sha256: 0   different: 203   stock modules not in built dist: 228
+first different:
+qmi_helpers.ko
+phy-msm-snps-hs.ko
+msm_show_resume_irq.ko
+sys_pm_vx.ko
+qti-fixed-regulator.ko
+drm_display_helper.ko
+msm_memshare.ko
+qpace_drv.ko
+qcom-i2c-pmic.ko
+phy-qcom-eusb2-repeater.ko
+
+################ 3. vermagic
+/home/de/razr-fold-droidspaces-kernel/stock/vendor_dlkm_modules/qmi_helpers.ko
+vermagic=6.12.38-android16-5-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+/home/de/pristine-perf/dist/qmi_helpers.ko
+vermagic=6.12.38-android16-5-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+
+(config comparison moved to scripts/phase3b.sh)
+# exit code: 0

@@ -3,9 +3,15 @@
 
   scripts/check-modules.py <Module.symvers> <dir-with-stock-.ko> [more dirs...]
 
-A module loads only if, for every symbol it imports from the kernel, the CRC in its __versions section
+A module loads only if, for every symbol it imports from the kernel, the CRC stored in the module
 equals the CRC exported by the running kernel. Any mismatch means "disagrees about version of symbol".
-Symbols not found in Module.symvers are exported by other modules (reported separately, informational).
+The module stores its import CRCs in TWO places (CONFIG_BASIC_MODVERSIONS and CONFIG_EXTENDED_MODVERSIONS,
+the latter is selected by CONFIG_RUST):
+  __versions                        64-byte entries, only symbol names shorter than 56 characters
+  __version_ext_crcs / _names       every symbol, including the long Rust names (_RNv...)
+Both are read here. (Until phase 9 only __versions was read, so long names were never compared.)
+Symbols not found in Module.symvers are exported by other modules (reported separately, informational),
+except Rust names (_R...), which only vmlinux exports: a missing one means "Unknown symbol" at load time.
 Exit code 0 = no mismatch, 1 = mismatches, 2 = usage / read error.
 """
 import os, struct, sys
@@ -20,8 +26,8 @@ def read_symvers(path):
                 crcs[p[1]] = int(p[0], 16)
     return crcs
 
-def module_versions(path):
-    """Return {symbol: crc} from the ELF64 little-endian '__versions' section (64-byte entries)."""
+def module_versions(path, stats=None):
+    """Return {symbol: crc} for every symbol the module imports with a CRC (both tables, see module docstring)."""
     with open(path, "rb") as f:
         d = f.read()
     if d[:4] != b"\x7fELF" or d[4] != 2 or d[5] != 1:
@@ -33,18 +39,37 @@ def module_versions(path):
         name, typ, flags, addr, off, size = struct.unpack_from("<IIQQQQ", d, o)
         return name, off, size
     _, stroff, _ = sh(shstrndx)
-    out = {}
+    secs = {}
     for i in range(shnum):
         n, off, size = sh(i)
         e = d.index(b"\0", stroff + n)
-        if d[stroff + n:e] == b"__versions":
-            if size % 64:
-                raise ValueError(f"__versions size {size} is not a multiple of 64 (different entry format?)")
-            for k in range(0, size - size % 64, 64):
-                crc, = struct.unpack_from("<Q", d, off + k)
-                name = d[off + k + 8: off + k + 64].split(b"\0", 1)[0].decode()
-                if name:
-                    out[name] = crc & 0xFFFFFFFF
+        secs[d[stroff + n:e].decode(errors="replace")] = (off, size)
+    out = {}
+    n_basic = n_ext = 0
+    if "__versions" in secs:
+        off, size = secs["__versions"]
+        if size % 64:
+            raise ValueError(f"__versions size {size} is not a multiple of 64 (different entry format?)")
+        for k in range(0, size, 64):
+            crc, = struct.unpack_from("<Q", d, off + k)
+            name = d[off + k + 8: off + k + 64].split(b"\0", 1)[0].decode()
+            if name:
+                out[name] = crc & 0xFFFFFFFF
+                n_basic += 1
+    if "__version_ext_crcs" in secs and "__version_ext_names" in secs:
+        coff, csize = secs["__version_ext_crcs"]
+        noff, nsize = secs["__version_ext_names"]
+        crcs = struct.unpack_from("<%dI" % (csize // 4), d, coff)
+        names = d[noff:noff + nsize].split(b"\0")
+        if names and names[-1] == b"":
+            names.pop()
+        if len(names) != len(crcs):
+            raise ValueError(f"__version_ext_names has {len(names)} names but __version_ext_crcs has {len(crcs)} CRCs")
+        for n, c in zip(names, crcs):
+            out[n.decode()] = c
+            n_ext += 1
+    if stats is not None:
+        stats["basic"], stats["ext"] = n_basic, n_ext
     return out
 
 def main():
@@ -61,20 +86,30 @@ def main():
     bad = defaultdict(list)      # module -> [(symbol, stock_crc, built_crc)]
     sym_bad = defaultdict(set)   # symbol -> modules
     other = set(); ok = 0; errors = []
+    ext_mods = ext_syms = long_cmp = 0
     for p in files:
         try:
-            v = module_versions(p)
+            st = {}
+            v = module_versions(p, st)
         except Exception as e:
             errors.append((p, str(e))); continue
+        ext_mods += bool(st.get("ext")); ext_syms += st.get("ext", 0)
         m = os.path.basename(p); mism = False
         for s, c in v.items():
             if s not in ref:
                 other.add(s); continue
+            long_cmp += len(s) >= 56
             if ref[s] != c:
                 bad[m].append((s, c, ref[s])); sym_bad[s].add(m); mism = True
         ok += (not mism)
     print(f"modules checked: {len(files)}   fully matching: {ok}   with mismatches: {len(bad)}   unreadable: {len(errors)}")
+    print(f"modules with the extended table (__version_ext_*): {ext_mods}; symbols read from it: {ext_syms}; "
+          f"long names (>=56 chars) actually compared: {long_cmp}")
     print(f"symbols not in Module.symvers (exported by other modules, not checked): {len(other)}")
+    rust_missing = sorted(s for s in other if s.startswith("_R"))
+    print(f"Rust names (_R...) imported but NOT exported by this kernel (would be 'Unknown symbol'): {len(rust_missing)}")
+    for s in rust_missing[:10]:
+        print(f"    {s[:150]}")
     if sym_bad:
         print("\nMismatching kernel symbols (stock CRC != built CRC), by number of affected modules:")
         for s, ms in sorted(sym_bad.items(), key=lambda x: -len(x[1])):
