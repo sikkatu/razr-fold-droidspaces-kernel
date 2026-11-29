@@ -1,4 +1,4 @@
-# 2026-11-29T15:05:41Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# 2026-11-29T15:10:13Z  cwd=/home/de/razr-fold-droidspaces-kernel
 # $ bash scripts/build.sh perf /home/de/kp-canoe
 >> generating moto_product.bzl via build_kernel_product.sh blanc_g canoe perf
 moto product : LOCAL_TARGET_PRODUCT=blanc_g TARGET_PRODUCT_NAME=blanc TARGET_PRODUCT_TYPE=g BOARD_KERNEL_TARGET=canoe BOARD_KERNEL_VARIANT=perf
@@ -23,11 +23,9 @@ MOTO_TARGET_DEFCONFIG_CONSOLIDATE=kernel_platform/soc-repo//configs/ext_config/m
 kernel_platform/soc-repo//configs/ext_config/moto_consolidate_config.bzl has not been changed
 ln: ./motorola: cannot overwrite directory
 >> building canoe perf (skip abl + dtc tool dist)
-[build_with_bazel.py] INFO: build/msm_kernel_extensions.bzl does not exist or is a broken symlink... linking to default at ../soc-repo/kleaf-scripts/msm_kernel_extensions.bzl
 [build_with_bazel.py] INFO: build/abl_extensions.bzl does not exist or is a broken symlink... linking to default at ../bootable/bootloader/edk2/abl_extensions.bzl
 [build_with_bazel.py] INFO: Querying build targets...
 $TEST_TMPDIR defined: output root default is '/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache' and max_idle_secs default is '15'.
-Extracting Bazel installation...
 Starting local Bazel server and connecting to it...
 DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
 WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
@@ -298,304 +296,306 @@ The following attributes may not be supported by rules_pkg: ["allow_duplicate_fi
 DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
 WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
 
-... [5723 lines cut] ...
-pkg_files(
-    name = "shikra_consolidate_dist_files",
-    srcs = ["//soc-repo:kernel_aarch64_consolidate_gki_artifacts", ":shikra_consolidate_modules_install", "shikra_consolidate_dtb_build", ":shikra_consolidate_images", "//soc-repo:kernel_aarch64_consolidate_images", "shikra_consolidate_super_image", "shikra_consolidate_unsparsed_image", "shikra_consolidate_avb_sign_boot_image", "shikra_consolidate_merge_msm_uapi_headers", "shikra_consolidate_dtb_build_config", "shikra_consolidate_tar_kernel_headers", "shikra_consolidate_system_dlkm_blocklist", ":shikra_consolidate/drivers/clk/qcom/clk-dummy", ":shikra_consolidate/drivers/clk/qcom/clk-qcom", ":shikra_consolidate/drivers/dma-buf/heaps/qcom_dma_heaps", ":shikra_consolidate/drivers/dma-buf/heaps/deferred-free-helper", ":shikra_consolidate/drivers/edac/qcom_edac", ":shikra_consolidate/drivers/edac/kryo_arm64_edac", ":shikra_consolidate/drivers/firmware/qcom/qcom-scm", ":shikra_consolidate/drivers/hwspinlock/qcom_hwspinlock", ":shikra_consolidate/drivers/interconnect/icc-clk", ":shikra_consolidate/drivers/interconnect/qcom/icc-debug", ":shikra_consolidate/drivers/interconnect/qcom/icc-rpm", ":shikra_consolidate/drivers/interconnect/qcom/qnoc-shikra", ":shikra_consolidate/drivers/interconnect/qcom/qnoc-qos-rpm", ":shikra_consolidate/drivers/iommu/arm/arm-smmu/arm_smmu", ":shikra_consolidate/drivers/iommu/iommu-logger", ":shikra_consolidate/drivers/iommu/msm_dma_iommu_mapping", ":shikra_consolidate/drivers/iommu/qcom_iommu_debug", ":shikra_consolidate/drivers/iommu/qcom_iommu_util", ":shikra_consolidate/drivers/mailbox/qcom-apcs-ipc-mailbox", ":shikra_consolidate/drivers/mfd/qcom-spmi-pmic", ":shikra_consolidate/drivers/misc/lkdtm/lkdtm", ":shikra_consolidate/drivers/pinctrl/qcom/pinctrl-msm", ":shikra_consolidate/drivers/pinctrl/qcom/pinctrl-spmi-gpio", ":shikra_consolidate/drivers/pinctrl/qcom/pinctrl-spmi-mpp", ":shikra_consolidate/drivers/pinctrl/qcom/pinctrl-shikra", ":shikra_consolidate/drivers/regulator/stub-regulator", ":shikra_consolidate/drivers/rpmsg/glink_pkt", ":shikra_consolidate/drivers/rpmsg/qcom_glink", ":shikra_consolidate/drivers/rpmsg/qcom_glink_smem", ":shikra_consolidate/drivers/rpmsg/qcom_smd", ":shikra_consolidate/drivers/rpmsg/qcom_glink_rpm", ":shikra_consolidate/drivers/rpmsg/rpm-smd", ":shikra_consolidate/drivers/soc/qcom/mem_buf/mem_buf_dev", ":shikra_consolidate/drivers/soc/qcom/mem_buf/mem_buf", ":shikra_consolidate/drivers/soc/qcom/gic_intr_routing", ":shikra_consolidate/drivers/soc/qcom/llcc-qcom", ":shikra_consolidate/drivers/soc/qcom/msm_performance", ":shikra_consolidate/drivers/soc/qcom/rpm-smd-debug", ":shikra_consolidate/drivers/soc/qcom/qcom_wdt_core", ":shikra_consolidate/drivers/soc/qcom/secure_buffer", ":shikra_consolidate/drivers/soc/qcom/smem", ":shikra_consolidate/drivers/soc/qcom/smp2p", ":shikra_consolidate/drivers/soc/qcom/smp2p_sleepstate", ":shikra_consolidate/kernel/locking/locktorture", ":shikra_consolidate/kernel/rcu/rcutorture", ":shikra_consolidate/kernel/trace/qcom_ipc_logging", ":shikra_consolidate/kernel/torture", ":shikra_consolidate/lib/atomic64_test", ":shikra_consolidate/net/qrtr/qrtr", ":shikra_consolidate/net/qrtr/qrtr-smd", "shikra_consolidate_extra_cmdline", "shikra_consolidate_extra_bootconfig"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "shikra_consolidate_dist",
-    srcs = [":shikra_consolidate_dist_files"],
-    destdir = "out/msm-kernel-shikra-consolidate/dist",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-The following attributes may not be supported by rules_pkg: ["allow_duplicate_filenames"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
 Suggested edit:
 
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "shikra_consolidate_abl_dist_files",
-    srcs = None,
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "shikra_consolidate_abl_dist",
-    srcs = [":shikra_consolidate_abl_dist_files"],
-    destdir = "out/msm-kernel-shikra_consolidate/dist",
-)
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "shikra_consolidate_dtc_dist_files",
-    srcs = None,
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "shikra_consolidate_dtc_dist",
-    srcs = [":shikra_consolidate_dtc_dist_files"],
-    destdir = "out/msm-kernel-shikra_consolidate/host",
-)
-The following attributes may not be supported by rules_pkg: ["wipe_dist_dir"]
+... [8209 lines cut] ...
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:9.29-31.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@2: Relying on default #size-cells value
+  also defined at /home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pmic-overlay.dtsi:18.13-20.3
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:33.29-55.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@3: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:33.29-55.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@3: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:57.29-79.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@4: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:57.29-79.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@4: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:81.29-103.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@5: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:81.29-103.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@5: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:105.29-127.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@6: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:105.29-127.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@6: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:129.29-151.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@9: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:129.29-151.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/qcom,pm8550vs@9: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmr735b.dtsi:9.20-30.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/pmr735b@5: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmr735b.dtsi:9.20-30.3: Warning (avoid_default_addr_size): /fragment@0/__overlay__/pmr735b@5: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm7550ba.dtsi:9.17-132.3: Warning (avoid_default_addr_size): /fragment@4/__overlay__/qcom,pm7550ba@7: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm7550ba.dtsi:9.17-132.3: Warning (avoid_default_addr_size): /fragment@4/__overlay__/qcom,pm7550ba@7: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba.dtsi:15.13-21.4: Warning (avoid_default_addr_size): /fragment@5/__overlay__/pm7550ba@7: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba.dtsi:15.13-21.4: Warning (avoid_default_addr_size): /fragment@5/__overlay__/pm7550ba@7: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba.dtsi:34.28-45.4: Warning (avoid_default_addr_size): /fragment@6/__overlay__/spmi@0: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba.dtsi:34.28-45.4: Warning (avoid_default_addr_size): /fragment@6/__overlay__/spmi@0: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba-smb1500.dtsi:9.20-20.4: Warning (avoid_default_addr_size): /fragment@9/__overlay__/i2c@105: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba-smb1500.dtsi:9.20-20.4: Warning (avoid_default_addr_size): /fragment@9/__overlay__/i2c@105: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba-smb1500.dtsi:26.16-29.4: Warning (avoid_default_addr_size): /fragment@10/__overlay__/smb1500_1_iin: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba-smb1500.dtsi:26.16-29.4: Warning (avoid_default_addr_size): /fragment@10/__overlay__/smb1500_1_iin: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba-smb1500.dtsi:31.17-34.4: Warning (avoid_default_addr_size): /fragment@10/__overlay__/smb1500_1_ichg: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba-smb1500.dtsi:31.17-34.4: Warning (avoid_default_addr_size): /fragment@10/__overlay__/smb1500_1_ichg: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba-smb1500.dtsi:36.21-39.4: Warning (avoid_default_addr_size): /fragment@10/__overlay__/smb1500_1_die_temp: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba-smb1500.dtsi:36.21-39.4: Warning (avoid_default_addr_size): /fragment@10/__overlay__/smb1500_1_die_temp: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmk8550.dtsi:141.10-145.5: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pmk8550@0/pon_hlos@1300/pwrkey: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmk8550.dtsi:147.9-151.5: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pmk8550@0/pon_hlos@1300/resin: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmk8550.dtsi:163.24-168.4: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pmk8550@0/rtc@6100: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmk8550.dtsi:177.26-233.4: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pmk8550@0/vadc@9000: Missing interrupt-parent
+  also defined at /home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pmic-overlay.dtsi:54.15-151.3
+  also defined at /home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba.dtsi:57.15-127.3
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmxr2230.dtsi:16.39-21.4: Warning (interrupts_property): /fragment@0/__overlay__/pmxr2230@1/pmxr2230-temp-alarm@a00: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmxr2230.dtsi:170.38-275.4: Warning (interrupts_property): /fragment@0/__overlay__/pmxr2230@1/qcom,flash_led@ee00: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmxr2230.dtsi:277.25-288.4: Warning (interrupts_property): /fragment@0/__overlay__/pmxr2230@1/bcl@4700: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:16.43-21.4: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pm8550vs@2/pm8550vs-c-temp-alarm@a00: Missing interrupt-parent
+  also defined at /home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pmic-overlay.dtsi:40.16-43.3
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:40.43-45.4: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:64.43-69.4: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pm8550vs@4/pm8550vs-e-temp-alarm@a00: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:88.43-93.4: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pm8550vs@5/pm8550vs-f-temp-alarm@a00: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:112.43-117.4: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm8550vs.dtsi:136.43-141.4: Warning (interrupts_property): /fragment@0/__overlay__/qcom,pm8550vs@9/pm8550vs-j-temp-alarm@a00: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pmr735b.dtsi:15.34-20.4: Warning (interrupts_property): /fragment@0/__overlay__/pmr735b@5/qcom,temp-alarm@a00: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm7550ba.dtsi:15.35-20.4: Warning (interrupts_property): /fragment@4/__overlay__/qcom,pm7550ba@7/qcom,temp-alarm@a00: Missing interrupt-parent
+  also defined at /home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba.dtsi:133.14-136.3
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm7550ba.dtsi:99.44-113.4: Warning (interrupts_property): /fragment@4/__overlay__/qcom,pm7550ba@7/qcom,amoled-ecm@f900: Missing interrupt-parent
+  also defined at /home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-pm7550ba.dtsi:28.22-30.3
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/pm7550ba.dtsi:115.25-126.4: Warning (interrupts_property): /fragment@4/__overlay__/qcom,pm7550ba@7/bcl@4700: Missing interrupt-parent
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:1348.3-1352.56: Warning (reg_format): /soc/cpuss-sleep-stats@17800054:reg: property has invalid length (152 bytes) (#address-cells == 2, #size-cells == 2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:556.5-15: Warning (reg_format): /soc/funnel@10d0a000/in-ports/port@3:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1695.5-15: Warning (reg_format): /soc/funnel@10041000/in-ports/port@6:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1703.5-15: Warning (reg_format): /soc/funnel@10041000/in-ports/port@7:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1853.5-15: Warning (reg_format): /soc/replicator@10046000/out-ports/port@0:reg: property has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:559.3-10: Warning (ranges_format): /soc/interrupt-controller@17200000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:559.3-10: Warning (ranges_format): /soc/interrupt-controller@17200000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:584.3-10: Warning (ranges_format): /soc/timer@17420000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:584.3-10: Warning (ranges_format): /soc/timer@17420000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:1288.3-10: Warning (ranges_format): /soc/qfprom@221c8000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:1288.3-10: Warning (ranges_format): /soc/qfprom@221c8000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:1752.3-10: Warning (ranges_format): /soc/qcom,dcvs:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora.dtsi:1752.3-10: Warning (ranges_format): /soc/qcom,dcvs:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-qupv3.dtsi:75.3-10: Warning (ranges_format): /soc/geniqup@ac0000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-qupv3.dtsi:75.3-10: Warning (ranges_format): /soc/geniqup@ac0000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-qupv3.dtsi:468.3-10: Warning (ranges_format): /soc/geniqup@8c0000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-qupv3.dtsi:468.3-10: Warning (ranges_format): /soc/geniqup@8c0000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-walt.dtsi:10.3-10: Warning (ranges_format): /soc/walt:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-walt.dtsi:10.3-10: Warning (ranges_format): /soc/walt:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+../soc-repo/arch/arm64/boot/dts/vendor/qcom/chorap.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
+../soc-repo/arch/arm64/boot/dts/vendor/qcom/chorap.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+../soc-repo/arch/arm64/boot/dts/vendor/qcom/chorap.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+../soc-repo/arch/arm64/boot/dts/vendor/qcom/chorap.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:555.11-561.6: Warning (avoid_default_addr_size): /soc/funnel@10d0a000/in-ports/port@3: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:555.11-561.6: Warning (avoid_default_addr_size): /soc/funnel@10d0a000/in-ports/port@3: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1694.11-1700.6: Warning (avoid_default_addr_size): /soc/funnel@10041000/in-ports/port@6: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1694.11-1700.6: Warning (avoid_default_addr_size): /soc/funnel@10041000/in-ports/port@6: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1702.11-1708.6: Warning (avoid_default_addr_size): /soc/funnel@10041000/in-ports/port@7: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1702.11-1708.6: Warning (avoid_default_addr_size): /soc/funnel@10041000/in-ports/port@7: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1852.11-1858.6: Warning (avoid_default_addr_size): /soc/replicator@10046000/out-ports/port@0: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1852.11-1858.6: Warning (avoid_default_addr_size): /soc/replicator@10046000/out-ports/port@0: Relying on default #size-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:555.11-561.6: Warning (graph_port): /soc/funnel@10d0a000/in-ports/port@3: graph node '#address-cells' is -1, must be 1
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:555.11-561.6: Warning (graph_port): /soc/funnel@10d0a000/in-ports/port@3: graph node '#size-cells' is -1, must be 0
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1694.11-1700.6: Warning (graph_port): /soc/funnel@10041000/in-ports/port@6: graph node '#address-cells' is -1, must be 1
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1694.11-1700.6: Warning (graph_port): /soc/funnel@10041000/in-ports/port@6: graph node '#size-cells' is -1, must be 0
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1702.11-1708.6: Warning (graph_port): /soc/funnel@10041000/in-ports/port@7: graph node '#address-cells' is -1, must be 1
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1702.11-1708.6: Warning (graph_port): /soc/funnel@10041000/in-ports/port@7: graph node '#size-cells' is -1, must be 0
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1852.11-1858.6: Warning (graph_port): /soc/replicator@10046000/out-ports/port@0: graph node '#address-cells' is -1, must be 1
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/chora-coresight.dtsi:1852.11-1858.6: Warning (graph_port): /soc/replicator@10046000/out-ports/port@0: graph node '#size-cells' is -1, must be 0
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:503.3-10: Warning (ranges_format): /soc/interrupt-controller@17000000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:503.3-10: Warning (ranges_format): /soc/interrupt-controller@17000000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:528.3-10: Warning (ranges_format): /soc/timer@17810000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:528.3-10: Warning (ranges_format): /soc/timer@17810000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:925.3-10: Warning (ranges_format): /soc/cache-controller@31800000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:1543.3-10: Warning (ranges_format): /soc/qfprom@221c8000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:1543.3-10: Warning (ranges_format): /soc/qfprom@221c8000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:2144.3-10: Warning (ranges_format): /soc/qcom-mpam-msc:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:2144.3-10: Warning (ranges_format): /soc/qcom-mpam-msc:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-qupv3.dtsi:83.3-10: Warning (ranges_format): /soc/qcom,qupv3_1_geni_se@ac0000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-qupv3.dtsi:83.3-10: Warning (ranges_format): /soc/qcom,qupv3_1_geni_se@ac0000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-qupv3.dtsi:545.3-10: Warning (ranges_format): /soc/qcom,qupv3_2_geni_se@8c0000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-qupv3.dtsi:545.3-10: Warning (ranges_format): /soc/qcom,qupv3_2_geni_se@8c0000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-qupv3.dtsi:1097.3-10: Warning (ranges_format): /soc/qcom,qupv3_3_geni_se@19c0000:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-qupv3.dtsi:1097.3-10: Warning (ranges_format): /soc/qcom,qupv3_3_geni_se@19c0000:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-walt.dtsi:10.3-10: Warning (ranges_format): /soc/walt:ranges: empty "ranges" property but its #address-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-walt.dtsi:10.3-10: Warning (ranges_format): /soc/walt:ranges: empty "ranges" property but its #size-cells (1) differs from /soc (2)
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor-pcie.dtsi:262.20-264.5: Warning (pci_device_reg): /soc/pcie@1c00000/pcie_rp: PCI unit address format error, expected "0,0"
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:938.33-952.5: Warning (avoid_default_addr_size): /soc/cache-controller@31800000/qcom,slc_perfmon: Relying on default #address-cells value
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/640/execroot/_main/common/../soc-repo/arch/arm64/boot/dts/vendor/qcom/alor.dtsi:938.33-952.5: Warning (avoid_default_addr_size): /soc/cache-controller@31800000/qcom,slc_perfmon: Relying on default #size-cells value
+[3,543 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/wireless/cfg80211; 46s linux-sandbox ... (22 actions running)
+[3,546 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/wireless/cfg80211; 47s linux-sandbox ... (24 actions running)
+[3,547 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/wireless/cfg80211; 48s linux-sandbox ... (24 actions running)
+[3,551 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/wireless/cfg80211; 49s linux-sandbox ... (24 actions running)
+[3,553 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/wireless/cfg80211; 50s linux-sandbox ... (24 actions running)
+[3,554 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/wireless/cfg80211; 53s linux-sandbox ... (24 actions, 23 running)
+[3,565 / 4,139] Building system_dlkm //common:kernel_aarch64_system_dlkm_image; 26s linux-sandbox ... (23 actions running)
+[3,573 / 4,139] Building system_dlkm //common:kernel_aarch64_system_dlkm_image; 27s linux-sandbox ... (24 actions running)
+[3,577 / 4,139] Building system_dlkm //common:kernel_aarch64_system_dlkm_image; 28s linux-sandbox ... (23 actions running)
+[3,578 / 4,139] Building system_dlkm //common:kernel_aarch64_system_dlkm_image; 29s linux-sandbox ... (24 actions running)
+INFO: From Building dtbo //soc-repo:canoe_perf_images_dtbo:
+create image file: bazel-out/k8-fastbuild/bin/soc-repo/canoe_perf_images_dtbo/dtbo.img...
+Total 5 entries.
+[3,583 / 4,139] Building system_dlkm //common:kernel_aarch64_system_dlkm_image; 30s linux-sandbox ... (24 actions, 23 running)
+[3,590 / 4,139] Building system_dlkm //common:kernel_aarch64_system_dlkm_image; 31s linux-sandbox ... (23 actions running)
+[3,593 / 4,139] Building system_dlkm //common:kernel_aarch64_system_dlkm_image; 32s linux-sandbox ... (24 actions, 23 running)
+[3,597 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-tgu; 12s linux-sandbox ... (24 actions, 23 running)
+[3,600 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/pinctrl/qcom/pinctrl-spmi-mpp; 9s linux-sandbox ... (24 actions, 23 running)
+[3,600 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/pinctrl/qcom/pinctrl-spmi-mpp; 10s linux-sandbox ... (24 actions running)
+[3,602 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/pinctrl/qcom/pinctrl-spmi-mpp; 14s linux-sandbox ... (23 actions, 22 running)
+[3,604 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 15s linux-sandbox ... (24 actions running)
+[3,607 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 16s linux-sandbox ... (24 actions running)
+[3,614 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 17s linux-sandbox ... (24 actions running)
+[3,616 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 19s linux-sandbox ... (24 actions, 23 running)
+[3,623 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 20s linux-sandbox ... (23 actions, 22 running)
+[3,626 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 21s linux-sandbox ... (24 actions, 23 running)
+[3,632 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 22s linux-sandbox ... (24 actions running)
+[3,635 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 23s linux-sandbox ... (24 actions running)
+[3,636 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/mac80211/mac80211; 24s linux-sandbox ... (23 actions running)
+[3,639 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/power/reset/qcom-pon; 11s linux-sandbox ... (24 actions running)
+[3,647 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/regulator/stub-regulator; 9s linux-sandbox ... (23 actions running)
+[3,651 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/virt/gunyah/gh_rm_drv; 10s linux-sandbox ... (22 actions, 21 running)
+[3,655 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/virt/gunyah/gh_rm_drv; 11s linux-sandbox ... (24 actions running)
+[3,661 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/mpam/mpam_msc_slc; 9s linux-sandbox ... (24 actions running)
+[3,668 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/mem-hooks; 10s linux-sandbox ... (24 actions running)
+[3,671 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/block/zram/zram; 10s linux-sandbox ... (24 actions running)
+[3,679 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/perf/qcom_llcc_pmu; 9s linux-sandbox ... (24 actions, 23 running)
+[3,683 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-replicator; 8s linux-sandbox ... (24 actions running)
+[3,684 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-replicator; 9s linux-sandbox ... (24 actions, 23 running)
+[3,691 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_ramdump; 9s linux-sandbox ... (24 actions, 23 running)
+[3,695 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/redriver/nb7vpq904m; 9s linux-sandbox ... (24 actions, 23 running)
+[3,699 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/thermal/qcom/qti_thermal_vendor_hooks; 9s linux-sandbox ... (24 actions, 23 running)
+[3,705 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/phy/phy-msm-ssusb-qmp; 9s linux-sandbox ... (24 actions, 23 running)
+[3,714 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/smem; 9s linux-sandbox ... (24 actions, 23 running)
+[3,724 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/thermal/qcom/cpu_hotplug; 9s linux-sandbox ... (24 actions, 23 running)
+[3,730 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwmon/qti_amoled_ecm; 10s linux-sandbox ... (22 actions running)
+[3,740 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/dcvs/qcom-pmu-lib; 10s linux-sandbox ... (24 actions, 23 running)
+[3,745 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-funnel; 8s linux-sandbox ... (24 actions, 23 running)
+[3,748 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/thermal/qcom/qcom-spmi-temp-alarm; 9s linux-sandbox ... (24 actions running)
+[3,756 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/redriver/ps5169; 9s linux-sandbox ... (20 actions, 19 running)
+[3,762 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/thermal/qcom/qti_qmi_cdev; 8s linux-sandbox ... (17 actions, 16 running)
+[3,768 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/socinfo; 8s linux-sandbox ... (18 actions, 17 running)
+[3,775 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-qmi; 8s linux-sandbox ... (22 actions, 21 running)
+[3,777 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-cti; 8s linux-sandbox ... (24 actions, 23 running)
+[3,780 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-cti; 9s linux-sandbox ... (24 actions running)
+[3,789 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/thermal/qcom/qti_qmi_sensor_v2; 7s linux-sandbox ... (24 actions running)
+[3,795 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_cache_allocation; 5s linux-sandbox ... (24 actions running)
+[3,796 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_cache_allocation; 10s linux-sandbox ... (24 actions, 23 running)
+[3,797 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_cache_allocation; 12s linux-sandbox ... (23 actions running)
+[3,803 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/kernel/sched/walt/sched-walt; 12s linux-sandbox ... (24 actions running)
+[3,809 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/kernel/sched/walt/sched-walt; 13s linux-sandbox ... (24 actions running)
+[3,823 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/kernel/sched/walt/sched-walt; 14s linux-sandbox ... (23 actions, 20 running)
+[3,830 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-tpdm; 12s linux-sandbox ... (23 actions, 21 running)
+[3,838 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-tpdm; 13s linux-sandbox ... (20 actions running)
+[3,843 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/mpam/slc_mpam; 7s linux-sandbox ... (17 actions running)
+[3,844 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_ice; 6s linux-sandbox ... (17 actions, 16 running)
+[3,846 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_ice; 8s linux-sandbox ... (16 actions, 15 running)
+[3,853 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/spmi-pmic-err-debug; 7s linux-sandbox ... (15 actions, 14 running)
+[3,859 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/iommu/arm/arm-smmu/arm_smmu; 8s linux-sandbox ... (15 actions running)
+[3,870 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/iommu/arm/arm-smmu/arm_smmu; 9s linux-sandbox ... (11 actions running)
+[3,877 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/ufs/host/ufshcd-crypto-qti; 4s linux-sandbox ... (7 actions running)
+[3,878 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/ufs/host/ufshcd-crypto-qti; 6s linux-sandbox ... (7 actions, 6 running)
+[3,888 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/perf/arm_smmu_pmu; 4s linux-sandbox ... (2 actions, 1 running)
+[3,890 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/mem_buf/mem_buf_msgq; 1s linux-sandbox ... (3 actions running)
+[3,891 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/mem_buf/mem_buf_msgq; 2s linux-sandbox ... (3 actions running)
+[3,892 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/firmware/qcom/si_core/si_core_module; 5s linux-sandbox ... (3 actions, 2 running)
+[3,897 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/kernel/msm_sysstats; 0s linux-sandbox ... (3 actions running)
+[3,899 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/minidump; 6s linux-sandbox ... (2 actions, 1 running)
+[3,903 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/power/reset/qcom-dload-mode; 0s linux-sandbox ... (9 actions running)
+[3,904 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/power/reset/qcom-dload-mode; 6s linux-sandbox ... (9 actions, 8 running)
+[3,919 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_wdt_core; 1s linux-sandbox ... (20 actions, 19 running)
+[3,921 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_wdt_core; 2s linux-sandbox ... (21 actions running)
+[3,922 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/gadget/function/f_fs_ipc_log; 9s linux-sandbox ... (21 actions, 20 running)
+[3,923 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/gadget/function/f_fs_ipc_log; 10s linux-sandbox ... (22 actions running)
+[3,926 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/gadget/function/f_fs_ipc_log; 11s linux-sandbox ... (21 actions running)
+[3,945 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/qrtr/qrtr; 12s linux-sandbox ... (17 actions running)
+[3,962 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_cpu_vendor_hooks; 4s linux-sandbox ... (17 actions running)
+[3,963 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_cpu_vendor_hooks; 5s linux-sandbox ... (16 actions running)
+[3,964 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/qcom_cpu_vendor_hooks; 8s linux-sandbox ... (16 actions, 15 running)
+[3,967 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/tty/serial/msm_geni_serial; 7s linux-sandbox ... (14 actions running)
+[3,968 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/tty/serial/msm_geni_serial; 8s linux-sandbox ... (14 actions, 13 running)
+[3,975 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/i3c/master/i3c-master-msm-geni; 9s linux-sandbox ... (12 actions, 11 running)
+[3,992 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/mem-offline; 10s linux-sandbox ... (24 actions, 23 running)
+[3,995 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/dcvs/dcvs_fp; 3s linux-sandbox ... (24 actions running)
+[3,996 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/regulator/rpmh-regulator; 10s linux-sandbox ... (24 actions, 23 running)
+[3,998 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/regulator/rpmh-regulator; 11s linux-sandbox ... (24 actions, 23 running)
+[4,013 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/regulator/rpmh-regulator; 12s linux-sandbox ... (22 actions, 21 running)
+[4,037 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/ufs/host/ufs-qcom; 13s linux-sandbox ... (17 actions, 16 running)
+[4,041 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/ufs/host/ufs-qcom; 14s linux-sandbox ... (14 actions running)
+[4,043 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/dcvs/qcom-dcvs; 5s linux-sandbox ... (13 actions running)
+[4,044 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/dcvs/qcom-dcvs; 8s linux-sandbox ... (13 actions, 12 running)
+[4,055 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/mmc/host/sdhci-msm; 9s linux-sandbox ... (12 actions running)
+[4,068 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/interconnect/qcom/qnoc-alor; 3s linux-sandbox ... (9 actions running)
+[4,069 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/interconnect/qcom/qnoc-alor; 4s linux-sandbox ... (11 actions running)
+[4,071 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/interconnect/qcom/qnoc-canoe; 6s linux-sandbox ... (10 actions, 9 running)
+[4,077 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/remoteproc/qcom_spss; 6s linux-sandbox ... (7 actions, 6 running)
+[4,084 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/slimbus/slim-qcom-ngd-ctrl; 7s linux-sandbox ... (12 actions, 10 running)
+[4,089 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/bus/mhi/host/mhi; 6s linux-sandbox ... (9 actions running)
+[4,091 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/remoteproc/qcom_q6v5_pas; 2s linux-sandbox ... (11 actions running)
+[4,092 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/remoteproc/qcom_q6v5_pas; 7s linux-sandbox ... (11 actions, 10 running)
+[4,108 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/net/qrtr/qrtr-mhi; 7s linux-sandbox ... (9 actions, 8 running)
+[4,113 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/fsa4480_i2c; 2s linux-sandbox ... (6 actions running)
+[4,114 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/soc/qcom/fsa4480_i2c; 6s linux-sandbox ... (6 actions, 5 running)
+[4,123 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/input/misc/qcom-hv-haptics; 7s linux-sandbox ... (2 actions running)
+[4,124 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/dwc3/dwc3-msm; 1s linux-sandbox ... (2 actions, 1 running)
+[4,125 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/dwc3/dwc3-msm; 3s linux-sandbox
+[4,126 / 4,139] [Prepa] Copying outputs //soc-repo:canoe_perf/drivers/usb/dwc3/dwc3-msm
+[4,127 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/gadget/function/usb_f_gsi; 1s linux-sandbox ... (2 actions running)
+[4,128 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/usb/gadget/function/usb_f_gsi; 7s linux-sandbox ... (2 actions, 1 running)
+[4,131 / 4,139] Building DDK module (notrim;zstd_dwarf_compression_disabled) //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-tmc; 1s linux-sandbox
+[4,132 / 4,139] [Prepa] Copying outputs //soc-repo:canoe_perf/drivers/hwtracing/coresight/coresight-tmc
+[4,133 / 4,139] Running depmod //soc-repo:canoe_perf_modules_install; 1s linux-sandbox
+[4,133 / 4,139] Running depmod //soc-repo:canoe_perf_modules_install; 11s linux-sandbox
+[4,134 / 4,139] [Prepa] Building initramfs //soc-repo:canoe_perf_images_initramfs
+[4,134 / 4,139] Building initramfs //soc-repo:canoe_perf_images_initramfs; 1s linux-sandbox
+[4,135 / 4,139] [Prepa] Building vendor_dlkm //soc-repo:canoe_perf_images_vendor_dlkm_image
+[4,135 / 4,139] Building vendor_dlkm //soc-repo:canoe_perf_images_vendor_dlkm_image; 1s linux-sandbox ... (2 actions running)
+[4,136 / 4,139] Building boot images //soc-repo:canoe_perf_images_boot_images; 10s linux-sandbox ... (2 actions, 1 running)
+INFO: From Building super image //soc-repo:canoe_perf_super_image:
+2026-11-29 22:21:24 - build_super_image.py - INFO    : Building super image from info dict...
+2026-11-29 22:21:24 - common.py - INFO    :   Running: "/home/de/kp-canoe/kernel_platform/prebuilts/kernel-build-tools/linux_musl-x86/bin/lpmake --metadata-size 65536 --super-name super --metadata-slots 2 --device super:570425344 --group kb_dynamic_partitions:566231040 --partition system_dlkm:readonly:91779072:kb_dynamic_partitions --image system_dlkm=bazel-out/k8-fastbuild/bin/common/kernel_aarch64_system_dlkm_image/system_dlkm.flatten.ext4.img --partition vendor_dlkm:readonly:186310656:kb_dynamic_partitions --image vendor_dlkm=bazel-out/k8-fastbuild/bin/soc-repo/canoe_perf_images_vendor_dlkm_image/vendor_dlkm.img --sparse --output bazel-out/k8-fastbuild/bin/soc-repo/canoe_perf_super_image_intermediates/super.img"
+2026-11-29 22:21:24 - common.py - INFO    : 11-29 22:21:24.088     8     8 I lpmake  : builder.cpp:1093 [liblp] Partition system_dlkm will resize from 0 bytes to 91779072 bytes
+11-29 22:21:24.088     8     8 I lpmake  : builder.cpp:1093 [liblp] Partition vendor_dlkm will resize from 0 bytes to 186310656 bytes
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+2026-11-29 22:21:24 - build_super_image.py - INFO    : Done writing image bazel-out/k8-fastbuild/bin/soc-repo/canoe_perf_super_image_intermediates/super.img
+[4,137 / 4,139] Building boot images //soc-repo:canoe_perf_images_boot_images; 11s linux-sandbox ... (2 actions running)
+[4,138 / 4,139] Building boot images //soc-repo:canoe_perf_images_boot_images; 12s linux-sandbox
+INFO: From Building boot images //soc-repo:canoe_perf_images_boot_images:
+WARNING: VENDOR_BOOTCONFIG is deprecated. Use vendor_boot_image.vendor_bootconfig instead.
+init_boot image created at /home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/sandbox/linux-sandbox/1264/execroot/_main/out/android16-6.12/dist/init_boot.img
+INFO: Found 1 target...
+Target //soc-repo:canoe_perf_dist up-to-date:
+  bazel-bin/soc-repo/canoe_perf_dist
+INFO: Elapsed time: 664.135s, Critical Path: 542.18s
+INFO: 4139 processes: 2873 internal, 1266 linux-sandbox.
+INFO: Build completed successfully, 4139 total actions
+[build_with_bazel.py] INFO: targets = "['//soc-repo:canoe_perf_dist']"
+[build_with_bazel.py] INFO: Running "/home/de/kp-canoe/kernel_platform/tools/bazel --output_user_root=/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache run --notrim --//soc-repo:skip_abl=true --incompatible_sandbox_hermetic_tmp=false --noenable_workspace --override_module=rules_kotlin=%workspace%/build/kernel/kleaf/bzlmod/fake_modules/rules_kotlin --override_module=protobuf=%workspace%/build/kernel/kleaf/bzlmod/fake_modules/protobuf --override_module=rules_java=%workspace%/build/kernel/kleaf/bzlmod/fake_modules/rules_java //soc-repo:canoe_perf_dist -- --dist_dir /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist"
+$TEST_TMPDIR defined: output root default is '/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache' and max_idle_secs default is '15'.
+Computing main repo mapping: 
 Loading: 
-Loading: 3 packages loaded
-Analyzing: target //soc-repo:canoe_perf_dist (3 packages loaded, 0 targets configured)
-Analyzing: target //soc-repo:canoe_perf_dist (3 packages loaded, 0 targets configured)
+Loading: 0 packages loaded
+Analyzing: target //soc-repo:canoe_perf_dist (0 packages loaded, 0 targets configured)
+Analyzing: target //soc-repo:canoe_perf_dist (0 packages loaded, 0 targets configured)
 
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
+INFO: Analyzed target //soc-repo:canoe_perf_dist (0 packages loaded, 0 targets configured).
+[60 / 667] checking cached actions
+INFO: Found 1 target...
+Target //soc-repo:canoe_perf_dist up-to-date:
+  bazel-bin/soc-repo/canoe_perf_dist
+INFO: Elapsed time: 5.518s, Critical Path: 2.14s
+INFO: 1 process: 339 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
+INFO: Running command line: bazel-bin/soc-repo/canoe_perf_dist <args omitted>
+[dist] WARNING: --dist_dir is deprecated! Use --destdir instead.
+[dist] INFO: Copying to /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist
+[build_with_bazel.py] INFO: Build completed successfully!
 
-Suggested edit:
+>> dist: /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist
+-rw-r--r-- 1 de de  47185920 Nov 29 22:16 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/boot-gz.img
+-rw-r--r-- 1 de de 100663296 Nov 29 22:16 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/boot.img
+-rw-r--r-- 1 de de  53477376 Nov 29 22:16 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/boot-lz4.img
+-rw-r--r-- 1 de de    420257 Nov 29 22:21 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/dtb.img
+-rw-r--r-- 1 de de    489497 Nov 29 22:17 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/dtbo.img
+-rwxr-xr-x 1 de de  40487424 Nov 29 22:17 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/Image
+-rw-r--r-- 1 de de  22827934 Nov 29 22:21 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/initramfs.img
+-rw-r--r-- 1 de de 277528840 Nov 29 22:21 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/super.img
+-rw-r--r-- 1 de de 570425344 Nov 29 22:21 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/super_unsparsed.img
+-rw-r--r-- 1 de de  96395264 Nov 29 22:17 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/system_dlkm.erofs.img
+-rw-r--r-- 1 de de  92504064 Nov 29 22:17 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/system_dlkm.ext4.img
+-rw-r--r-- 1 de de  96002048 Nov 29 22:17 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/system_dlkm.flatten.erofs.img
+-rw-r--r-- 1 de de  91779072 Nov 29 22:17 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/system_dlkm.flatten.ext4.img
+-rw-r--r-- 1 de de        63 Nov 29 22:21 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/vendor-bootconfig.img
+-rw-r--r-- 1 de de  29229056 Nov 29 22:21 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/vendor_boot.img
+-rw-r--r-- 1 de de 186310656 Nov 29 22:21 /home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/vendor_dlkm.img
 
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "dist_bionic_example_files",
-    srcs = ["//bionic/libc", "//bionic/libdl"],
-    strip_prefix = None,
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "dist_bionic_example",
-    srcs = [":dist_bionic_example_files"],
-    destdir = None,
-)
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "dist_testonly_sample_files",
-    srcs = [":testonly_sample"],
-    strip_prefix = None,
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "dist_testonly_sample",
-    srcs = [":dist_testonly_sample_files"],
-    destdir = None,
-)
-Analyzing: target //soc-repo:canoe_perf_dist (45 packages loaded, 883 targets configured)
-
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_goodix_brl_mmi_dist_files",
-    srcs = [":canoe_perf_goodix_brl_mmi"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_goodix_brl_mmi_dist",
-    srcs = [":canoe_perf_goodix_brl_mmi_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_mmi_glink_charger_dist_files",
-    srcs = [":canoe_perf_mmi_glink_charger"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_mmi_glink_charger_dist",
-    srcs = [":canoe_perf_mmi_glink_charger_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_moto_reboot_reason_dist_files",
-    srcs = [":canoe_perf_moto_reboot_reason"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_moto_reboot_reason_dist",
-    srcs = [":canoe_perf_moto_reboot_reason_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_synaptics_tcm2_dist_files",
-    srcs = [":canoe_perf_synaptics_tcm2"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_synaptics_tcm2_dist",
-    srcs = [":canoe_perf_synaptics_tcm2_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_moto_swap_dist_files",
-    srcs = [":canoe_perf_moto_swap"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_moto_swap_dist",
-    srcs = [":canoe_perf_moto_swap_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_goodix_brl_thp_dist_files",
-    srcs = [":canoe_perf_goodix_brl_thp"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_goodix_brl_thp_dist",
-    srcs = [":canoe_perf_goodix_brl_thp_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_awinic_sar_dist_files",
-    srcs = [":canoe_perf_awinic_sar"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_awinic_sar_dist",
-    srcs = [":canoe_perf_awinic_sar_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_moto_sched_dist_files",
-    srcs = [":canoe_perf_moto_sched"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_moto_sched_dist",
-    srcs = [":canoe_perf_moto_sched_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_sx937x_sar_dist_files",
-    srcs = [":canoe_perf_sx937x_sar"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_sx937x_sar_dist",
-    srcs = [":canoe_perf_sx937x_sar_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-DEBUG: /home/de/kp-canoe/kernel_platform/build/bazel_common_rules/dist/dist.bzl:228:10: 
-WARNING: copy_to_dist_dir() is deprecated. Use pkg_install() instead.
-
-Suggested edit:
-
-load("@rules_pkg//pkg:install.bzl", "pkg_install")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
-pkg_files(
-    name = "canoe_perf_wonder_dist_files",
-    srcs = [":canoe_perf_wonder"],
-    strip_prefix = strip_prefix.files_only(),
-    visibility = ["//visibility:private"],
-)
-pkg_install(
-    name = "canoe_perf_wonder_dist",
-    srcs = [":canoe_perf_wonder_dist_files"],
-    destdir = "out/target/product/canoe/dlkm/lib/modules/",
-)
-The following attributes are not converted; read the API reference of rules_pkg for an alternative: ["mode_overrides"]
-INFO: Repository +kernel_toolchain_ext+kleaf_host_tools instantiated at:
-  <builtin>: in <toplevel>
-Repository rule kleaf_host_tools_repo defined at:
-  /home/de/kp-canoe/kernel_platform/build/kernel/kleaf/impl/declare_host_tools.bzl:46:40: in <toplevel>
-ERROR: /home/de/kp-canoe/kernel_platform/build/kernel/kleaf/impl/declare_host_tools.bzl:42:17: An error occurred during the fetch of repository '+kernel_toolchain_ext+kleaf_host_tools':
-   Traceback (most recent call last):
-	File "/home/de/kp-canoe/kernel_platform/build/kernel/kleaf/impl/declare_host_tools.bzl", line 42, column 17, in _kleaf_host_tools_repo_impl
-		fail("Missing host tool {}".format(host_tool))
-Error in fail: Missing host tool rsync
-ERROR: no such package '@@+kernel_toolchain_ext+kleaf_host_tools//': Missing host tool rsync
-ERROR: /home/de/kp-canoe/kernel_platform/build/kernel/BUILD.bazel:327:15: //build/kernel:hermetic-tools_actual depends on @@+kernel_toolchain_ext+kleaf_host_tools//:bash in repository @@+kernel_toolchain_ext+kleaf_host_tools which failed to fetch. no such package '@@+kernel_toolchain_ext+kleaf_host_tools//': Missing host tool rsync
-ERROR: Analysis of target '//soc-repo:canoe_perf_dist' failed; build aborted: Analysis failed
-INFO: Elapsed time: 24.855s, Critical Path: 0.06s
-INFO: 1 process: 1 internal.
-ERROR: Build did NOT complete successfully
-FAILED: 
-# exit code: 1
+>> vermagic (stock on phone: 6.12.38-android16-5-gc11e7c3c844a-ab16026945-4k):
+Linux version 6.12.38-android16-5-maybe-dirty-4k (kleaf@build-host) (Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Thu Jan  1 00:00:00 UTC 1970
+   (Image not found)
+# exit code: 0
