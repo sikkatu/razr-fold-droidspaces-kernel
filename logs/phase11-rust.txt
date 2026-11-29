@@ -1,0 +1,29 @@
+# 2026-11-29T19:55:33Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ python3 -I scripts/rust-diag.py /home/de/pristine-perf/symvers/all.symvers /home/de/ds3-perf/symvers/all.symvers stock/system_dlkm_modules stock/vendor_dlkm_modules
+symvers: pristine 20018 symbols, new 20032 symbols
+
+################ 1. stock stock/system_dlkm_modules/rust_binder.ko
+imports: 231  (Rust names _R...: 79, C names: 152)
+
+--- vs pristine build: same CRC 231, DIFFERENT CRC 0, name NOT in Module.symvers 0
+
+--- vs Droidspaces build: same CRC 231, DIFFERENT CRC 0, name NOT in Module.symvers 0
+
+################ 2. exported symbol names, pristine vs Droidspaces build
+Rust symbols: pristine 1629, new 1629, common 1629
+C symbols only in pristine: 0, only in new: 14
+Rust names only in pristine: 0   only in new: 0
+common Rust names with a different CRC: 0   common C names with a different CRC: 0
+
+of those, differ ONLY by the impl-index disambiguator (names shifted): ~0
+truly vanished (no shifted twin): 0   truly new: 0
+  crates [names only in pristine]: 
+  crates [names only in new]: 
+  crates [same name, CRC changed]: 
+
+truly new Rust names (first 30):
+
+truly vanished Rust names (first 30):
+
+shifted examples (pristine -> new, first 8 unique normalized):
+# exit code: 0

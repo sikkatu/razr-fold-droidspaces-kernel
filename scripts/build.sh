@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build the canoe (Razr Fold 2026 / blanc) kernel, build W3WBS36.36-123-2-1, with Droidspaces options.
-# Derived from zorrobyte/razr-fold-2026-kernel-build. UNTESTED on this build tag.
+# Derived from zorrobyte/razr-fold-2026-kernel-build. With DROIDSPACES=0 this builds a kernel whose exported
+# symbol CRCs match all 431 stock modules (logs/phase10-crc-pristine.txt).
 #
 # Two steps, matching Moto's own flow:
 #   1. build/kernel/build_kernel_product.sh <product> canoe <variant>  — generates
@@ -25,10 +26,14 @@ HARNESS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 #       pre_defconfig_fragment (these are core-kernel options; vendor modules link against BASE symvers).
 #   (b) check_defconfig="disabled" (savedefconfig would otherwise reject the added options).
 #   (c) EXPORT_SYMBOL(put_ipc_ns/init_ipc_ns): with IPC_NS=y rust_binder.ko needs them.
-#   (d) task_struct kABI patch: relocates sysvsem/sysvshm into ANDROID_KABI_RESERVE(1..3) so the
-#       SYSVIPC=off layout that stock vendor modules were built against stays byte-identical.
-#       (Droidspaces' own 6.12 patch inserts 24 bytes BEFORE `se`, shifting every later member;
-#       that is fine when all modules are rebuilt but NOT with prebuilt vendor_dlkm modules.)
+#   (d) task_struct kABI patch (default DS_KABI=ds, the upstream Droidspaces patch for GKI 6.12): the two
+#       SysV IPC members move into the 28-byte alignment hole before task_struct.se, inside unions named
+#       __kabi_ignored_*, so the layout and the C kABI CRCs that the stock vendor modules were built
+#       against stay identical (logs/phase7-*, phase8-abi). DS_KABI=reloc|use are older, unused variants.
+#   (e) scripts/rust-compat.py: the prebuilt rust_binder.ko imports Rust symbols whose names/CRCs come from
+#       the Rust bindings. It hides SYSVIPC from bindgen (#undef in bindings_helper.h) and builds
+#       rust_helper_from_kuid also with USER_NS=y. RUST_COMPAT=0 skips it (to compare). It aborts BEFORE
+#       the long build if its anchors are not found in the tree.
 # Idempotent. Set DROIDSPACES=0 to build a pristine kernel (use this first to test the toolchain/ABI).
 if [ "${DROIDSPACES:-1}" = "1" ]; then
 	cp -f "$HARNESS_DIR/configs/droidspaces.fragment" "$KP/common/arch/arm64/configs/droidspaces.fragment"
@@ -51,6 +56,9 @@ if [ "${DROIDSPACES:-1}" = "1" ]; then
 	esac
 	grep -qE 'droidspaces: sysvsem/sysvshm|__kabi_ignored_0' "$KP/common/include/linux/sched.h" || \
 		patch -p1 -d "$KP/common" < "$HARNESS_DIR/patches/droidspaces/$KP_PATCH"
+	if [ "${RUST_COMPAT:-1}" = "1" ]; then
+		python3 -I "$HARNESS_DIR/scripts/rust-compat.py" "$KP/common" || { echo "!! rust-compat failed, not building"; exit 1; }
+	fi
 	# OPT-IN ONLY: force-load stock modules despite CRC mismatch. Dangerous; off by default.
 	if [ "${FORCE_LOAD_MODULES:-0}" = "1" ]; then
 		VER="$KP/common/kernel/module/version.c"
@@ -58,7 +66,7 @@ if [ "${DROIDSPACES:-1}" = "1" ]; then
 			sed -i '/disagrees about version of symbol/{n;s|return 0;|return 1; /* force-load */|}' "$VER"
 		echo "!! FORCE_LOAD_MODULES=1: module CRC checks are bypassed"
 	fi
-	echo ">> droidspaces: fragment + ns exports + task_struct kABI patch applied"
+	echo ">> droidspaces: fragment + ns exports + task_struct kABI patch + rust compat (RUST_COMPAT=${RUST_COMPAT:-1}) applied"
 fi
 
 # 1a) generate soc-repo/moto_product.bzl  (run from WORKDIR; wrapper paths are relative to it)
@@ -132,4 +140,4 @@ DIST="$KP/out/msm-kernel-canoe-$VARIANT/dist"
 echo; echo ">> dist: $DIST"
 ls -la "$DIST"/Image "$DIST"/*.img 2>/dev/null || true
 echo; echo ">> vermagic (stock on phone: 6.12.38-android16-5-gc11e7c3c844a-ab16026945-4k):"
-strings "$DIST/Image" 2>/dev/null | grep -m1 '6\.12\.38-android16' || echo "   (Image not found)"
+grep -a -o -m1 '6\.12\.38-android16[-0-9a-z]*' "$DIST/Image" 2>/dev/null || echo "   (version string not found in $DIST/Image)"

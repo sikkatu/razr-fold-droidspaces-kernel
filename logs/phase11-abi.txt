@@ -1,0 +1,60 @@
+# 2026-11-29T19:55:34Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ scripts/phase3b.sh /home/de/ds3-perf/dist
+################ 1. task_struct: stock BTF vs /home/de/ds3-perf/dist/vmlinux
+check-abi exit: 1
+20a21,28
+>  char __kabi_ignored_0; /* 164 1 */
+>  struct sysv_sem sysvsem; /* 164 8 */
+>  char __kabi_ignored_0; /* 0 1 */
+>  struct sysv_sem sysvsem; /* 0 8 */
+>  char __kabi_ignored_1; /* 172 1 */
+>  struct sysv_shm sysvshm; /* 172 16 */
+>  char __kabi_ignored_1; /* 0 1 */
+>  struct sysv_shm sysvshm; /* 0 16 */
+!! task_struct layout differs (see diff above). Members after the first difference moved.
+
+################ 2. config: stock config.gz vs config embedded in /home/de/ds3-perf/dist/Image
+embedded config lines: 8063
+differing lines: 41   (stock-only '<': 16, built-only '>': 25)
+< # CONFIG_DEBUG_INFO_COMPRESSED_NONE is not set
+> CONFIG_DEBUG_INFO_COMPRESSED_NONE=y
+< CONFIG_DEBUG_INFO_COMPRESSED_ZSTD=y
+> # CONFIG_DEBUG_INFO_COMPRESSED_ZSTD is not set
+< # CONFIG_DEVTMPFS is not set
+> # CONFIG_DEVTMPFS_MOUNT is not set
+> # CONFIG_DEVTMPFS_SAFE is not set
+> CONFIG_DEVTMPFS=y
+> # CONFIG_GKI_HACKS_FOR_DEBUG_CONFIG is not set
+< # CONFIG_IP6_NF_NAT is not set
+> CONFIG_IP6_NF_NAT=y
+> CONFIG_IP6_NF_TARGET_MASQUERADE=y
+> # CONFIG_IP6_NF_TARGET_NPT is not set
+> CONFIG_IPC_NS=y
+< CONFIG_MODULE_SIG_PROTECT_LIST="protected_module_names_list"
+< CONFIG_MODULE_SIG_PROTECT=y
+> CONFIG_MODULE_SIG_PROTECT_LIST=""
+< # CONFIG_NETFILTER_XT_MATCH_ADDRTYPE is not set
+> CONFIG_NETFILTER_XT_MATCH_ADDRTYPE=y
+< # CONFIG_NETFILTER_XT_MATCH_RECENT is not set
+> CONFIG_NETFILTER_XT_MATCH_RECENT=y
+< # CONFIG_PID_NS is not set
+> CONFIG_PID_NS=y
+< # CONFIG_POSIX_MQUEUE is not set
+> CONFIG_POSIX_MQUEUE_SYSCTL=y
+> CONFIG_POSIX_MQUEUE=y
+> # CONFIG_QCOM_VM_MEMORY_FEATURES_NONGKI is not set
+> # CONFIG_SWIOTLB_NONLINEAR is not set
+< # CONFIG_SYSVIPC is not set
+> CONFIG_SYSVIPC_COMPAT=y
+> CONFIG_SYSVIPC_SYSCTL=y
+> CONFIG_SYSVIPC=y
+< # CONFIG_TMPFS_POSIX_ACL is not set
+> CONFIG_TMPFS_POSIX_ACL=y
+< # CONFIG_TMPFS_XATTR is not set
+> CONFIG_TMPFS_XATTR=y
+< CONFIG_TRIM_UNUSED_KSYMS=y
+> # CONFIG_TRIM_UNUSED_KSYMS is not set
+< CONFIG_UNUSED_KSYMS_WHITELIST="abi_symbollist.raw"
+< # CONFIG_USER_NS is not set
+> CONFIG_USER_NS=y
+# exit code: 0
