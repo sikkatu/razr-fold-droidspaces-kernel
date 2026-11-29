@@ -1,0 +1,105 @@
+# 2026-11-29T15:26:02Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash -c 
+O=~/kp-canoe/kernel_platform/out
+echo "== dist"; ls $O/msm-kernel-canoe-perf/dist | head -80
+echo "== symvers/vmlinux/.config"; find $O -maxdepth 8 \( -name Module.symvers -o -name vmlinux -o -name .config -o -name modules.builtin \) -size +1k 2>/dev/null | head -30
+echo "== built ko count"; find $O -name "*.ko" | wc -l
+echo "== stock boot"; ls -l stock/boot.img; sha256sum stock/boot.img
+echo "== stock ko count"; find stock -name "*.ko" | wc -l
+for s in $(find $O -maxdepth 8 -name Module.symvers -size +10k 2>/dev/null); do
+  echo; echo "##### $s  ($(wc -l < $s) symbols)"
+  python3 -I scripts/check-modules.py $s stock/vendor_dlkm_modules stock/system_dlkm_modules | head -30
+done
+== dist
+adsp_sleepmon.check_no_remaining
+adsp_sleepmon.ko
+adsp_sleepmon_Module.symvers
+alor-blanc-base.dtb
+alor-blanc-dvt1b-overlay.dtbo
+alor-blanc-evb-overlay.dtbo
+alor-blanc-jp-overlay.dtbo
+alor-blanc-mmw-overlay.dtbo
+alor-blanc-prc-overlay.dtbo
+altmode-glink.check_no_remaining
+altmode-glink.ko
+altmode-glink_Module.symvers
+arm_smmu.check_no_remaining
+arm_smmu.ko
+arm_smmu_Module.symvers
+arm_smmu_pmu.check_no_remaining
+arm_smmu_pmu.ko
+arm_smmu_pmu_Module.symvers
+bam_dma.check_no_remaining
+bam_dma.ko
+bam_dma_Module.symvers
+bcl_pmic5.check_no_remaining
+bcl_pmic5.ko
+bcl_pmic5_Module.symvers
+bcl_soc.check_no_remaining
+bcl_soc.ko
+bcl_soc_Module.symvers
+board_extra_bootconfig_canoe_perf
+board_extra_cmdline_canoe_perf
+boot-gz.img
+boot.img
+boot-img.tar.gz
+boot-lz4.img
+boot_stats.check_no_remaining
+boot_stats.ko
+boot_stats_Module.symvers
+build_opts.txt
+bwmon.check_no_remaining
+bwmon.ko
+bwmon_Module.symvers
+cambistmclkcc-canoe.check_no_remaining
+cambistmclkcc-canoe.ko
+cambistmclkcc-canoe_Module.symvers
+camcc-alor.check_no_remaining
+camcc-alor.ko
+camcc-alor_Module.symvers
+camcc-canoe.check_no_remaining
+camcc-canoe.ko
+camcc-canoe_Module.symvers
+camcc-chora.check_no_remaining
+camcc-chora.ko
+camcc-chora_Module.symvers
+canoe_perf_kernel-headers.tar.gz
+canoe_perf_kernel-uapi-headers.tar.gz
+cdsprm.check_no_remaining
+cdsprm.ko
+cdsprm_Module.symvers
+cfg80211.check_no_remaining
+cfg80211.ko
+cfg80211_Module.symvers
+charger-ulog-glink.check_no_remaining
+charger-ulog-glink.ko
+charger-ulog-glink_Module.symvers
+clk-dummy.check_no_remaining
+clk-dummy.ko
+clk-dummy_Module.symvers
+clk-qcom.check_no_remaining
+clk-qcom.ko
+clk-qcom_Module.symvers
+clk-rpmh.check_no_remaining
+clk-rpmh.ko
+clk-rpmh_Module.symvers
+clk-scmi.check_no_remaining
+clk-scmi.ko
+clk-scmi_Module.symvers
+cmd-db.check_no_remaining
+cmd-db.ko
+cmd-db_Module.symvers
+core_hang_detect.check_no_remaining
+core_hang_detect.ko
+== symvers/vmlinux/.config
+/home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/out_dir/.config
+/home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/vmlinux
+/home/de/kp-canoe/kernel_platform/out/msm-kernel-canoe-perf/dist/.config
+== built ko count
+319
+== stock boot
+-rw-r--r-- 1 de de 100663296 Nov 29 21:18 stock/boot.img
+8dbbf0c1915d75b79c30fdb8608f3f83042dde7b3e35173d28592a5e1f13763a  stock/boot.img
+== stock ko count
+431
+# exit code: 0
