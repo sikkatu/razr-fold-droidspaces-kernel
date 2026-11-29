@@ -1,0 +1,103 @@
+# 2026-11-29T17:01:42Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash -c 
+pahole -s ~/pristine-perf/dist/vmlinux | sort -u > /tmp/p.txt
+pahole -s ~/ds-perf/dist/vmlinux | sort -u > /tmp/d.txt
+echo "structs: pristine $(wc -l < /tmp/p.txt), droidspaces $(wc -l < /tmp/d.txt)"
+diff /tmp/p.txt /tmp/d.txt | head -150
+structs: pristine 11071, droidspaces 11130
+877c877
+< cgroup	1984	1
+---
+> cgroup	1984	2
+1065a1066,1067
+> compat_ipc64_perm	36	0
+> compat_ipc_perm	16	0
+1070a1073,1074
+> compat_mq_attr	32	0
+> compat_msgbuf	8	0
+1071a1076,1077
+> compat_msqid64_ds	88	0
+> compat_msqid_ds	56	0
+1082a1089,1090
+> compat_semid64_ds	64	0
+> compat_semid_ds	44	0
+1083a1092,1095
+> compat_shmid64_ds	84	0
+> compat_shmid_ds	48	0
+> compat_shm_info	24	0
+> compat_shminfo64	36	0
+1336c1348
+< css_set	456	3
+---
+> css_set	480	3
+1440a1453
+> dev_cgroup	240	0
+1444a1458
+> dev_exception_item	48	1
+2433a2448
+> ext_wait_queue	40	0
+3610a3626
+> idmap_key	12	1
+4063a4080
+> ip6table_nat_pernet	8	0
+4081a4099
+> ipc64_perm	48	1
+4089a4108,4112
+> ipc_ops	24	0
+> ipc_params	16	0
+> ipc_perm	28	0
+> ipc_proc_iface	32	1
+> ipc_proc_iter	24	0
+5038a5062,5063
+> mqueue_fs_context	16	0
+> mqueue_inode_info	1024	2
+5050a5076
+> msgbuf	16	0
+5051a5078
+> msginfo	32	0
+5052a5080,5082
+> msg_msgseg	8	0
+> msg_queue	256	0
+> msg_receiver	56	1
+5053a5084
+> msg_sender	32	0
+5068a5100,5101
+> msqid64_ds	120	0
+> msqid_ds	104	2
+6032a6066
+> posix_msg_tree_node	48	0
+6341a6376,6379
+> recent_entry	56	1
+> recent_iter_state	16	0
+> recent_net	24	0
+> recent_table	264	1
+6413a6452
+> req	80	3
+7063a7103
+> sem	64	2
+7065a7106
+> sem_array	256	1
+7066a7108,7113
+> semid64_ds	88	0
+> semid_ds	88	1
+> seminfo	40	0
+> sem_queue	72	1
+> sem_undo	64	0
+> sem_undo_list	24	0
+7134a7182,7188
+> shm_file_data	32	1
+> shmid64_ds	112	0
+> shmid_ds	88	1
+> shmid_kernel	256	0
+> shminfo	20	0
+> shm_info	48	1
+> shminfo64	72	0
+7684a7739,7740
+> sysv_sem	8	0
+> sysv_shm	16	0
+10931a10988,10989
+> xt_addrtype_info	12	0
+> xt_addrtype_info_v1	8	0
+10991a11050
+> xt_recent_mtinfo_v1	228	1
+# exit code: 0
