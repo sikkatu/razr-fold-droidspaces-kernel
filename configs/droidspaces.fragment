@@ -1,7 +1,17 @@
-# Droidspaces kernel options (https://github.com/ravindu644/Droidspaces-OSS, Kernel-Configuration.md)
+# Droidspaces options for the GKI kernel (https://github.com/ravindu644/Droidspaces-OSS,
+# Documentation/Kernel-Configuration.md, section "GKI kernels", step 2).
 # Applied as a pre_defconfig_fragment on the BASE GKI target //common:kernel_aarch64.
-# Plain defconfig format. Verified by scripts/check-config.sh against the FINAL .config
-# (Kconfig silently drops options with unmet dependencies).
+# Checked against the FINAL .config by scripts/check-config.sh (Kconfig silently drops options
+# with unmet dependencies).
+#
+# Keep this list SHORT. The stock vendor modules carry symbol CRCs computed from the stock structs;
+# any option that changes a struct layout changes the CRC of almost every exported symbol and the
+# stock modules stop loading.
+#   - CONFIG_CGROUP_DEVICE is deliberately NOT here: it is in Droidspaces' general list but not in
+#     its GKI list. Measured on this build: css_set 456 -> 480 bytes, 394 of 431 stock modules
+#     mismatched (logs/phase4-crc.txt, logs/phase6-structs.txt).
+#   - CONFIG_CFS_BANDWIDTH and CONFIG_CGROUP_PIDS stay off too (Droidspaces documents them as
+#     breaking the kABI on GKI).
 
 # --- required ---
 CONFIG_SYSVIPC=y
@@ -10,13 +20,11 @@ CONFIG_IPC_NS=y
 CONFIG_PID_NS=y
 CONFIG_DEVTMPFS=y
 CONFIG_NETFILTER_XT_MATCH_ADDRTYPE=y
-# --- recommended (Docker, nested containers, cgroup device rules) ---
+# --- recommended (Docker, nested containers) ---
 CONFIG_USER_NS=y
-CONFIG_CGROUP_DEVICE=y
 # --- firewall / NAT inside containers (UFW, Fail2ban, Docker bridge) ---
 CONFIG_IP6_NF_NAT=y
 CONFIG_IP6_NF_TARGET_MASQUERADE=y
-CONFIG_NETFILTER_XT_TARGET_REJECT=y
 CONFIG_NETFILTER_XT_TARGET_LOG=y
 CONFIG_NETFILTER_XT_MATCH_RECENT=y
 # --- optional (NixOS, ACLs on tmpfs) ---

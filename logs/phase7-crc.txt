@@ -1,0 +1,96 @@
+# 2026-11-29T17:48:04Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ scripts/phase3-crc.sh
+vmlinux-symvers: 18181 symbols
+== vmlinux exported symbols with CRC: 18181
+0x6fe9da49	system_state	vmlinux	EXPORT_SYMBOL	
+0x3239fbdb	static_key_initialized	vmlinux	EXPORT_SYMBOL	
+0xf296206e	reset_devices	vmlinux	EXPORT_SYMBOL	
+== per-module symvers lines: 1854
+
+################ 1. CRC check (stock .ko vs pristine build)
+modules checked: 431   fully matching: 430   with mismatches: 1   unreadable: 0
+symbols not in Module.symvers (exported by other modules, not checked): 891
+
+Mismatching kernel symbols (stock CRC != built CRC), by number of affected modules:
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page8read_raw    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task7current    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page3nid    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task6policy    1 modules   e.g. ['rust_binder.ko']
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task4euid    1 modules   e.g. ['rust_binder.ko']
+
+rust_binder.ko: 5 mismatches
+    _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page8read_raw: stock 0x6916361e built 0xa4ed30e7
+    _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task7current: stock 0x227c62ad built 0xc2b21807
+    _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page3nid: stock 0x83f3da90 built 0x73982dfc
+    _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task6policy: stock 0x1ca8eb04 built 0xc754475e
+    _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task4euid: stock 0x0b7f78ce built 0xe9dbdbd2
+(full list: /home/de/ds2-perf/symvers/crc-full.txt, 16 lines)
+
+################ 2. identical files
+same sha256: 0   different: 203   stock modules not in built dist: 228
+first different:
+qmi_helpers.ko
+phy-msm-snps-hs.ko
+msm_show_resume_irq.ko
+sys_pm_vx.ko
+qti-fixed-regulator.ko
+drm_display_helper.ko
+msm_memshare.ko
+qpace_drv.ko
+qcom-i2c-pmic.ko
+phy-qcom-eusb2-repeater.ko
+
+################ 3. vermagic
+/home/de/razr-fold-droidspaces-kernel/stock/vendor_dlkm_modules/qmi_helpers.ko
+vermagic=6.12.38-android16-5-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+/home/de/ds2-perf/dist/qmi_helpers.ko
+vermagic=6.12.38-android16-5-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+
+################ 4. exported symbols whose CRC differs from the pristine build
+symbols in reference: 20018, in new: 20035, in both: 19036
+only in reference: 982, only in new: 999
+CRC differs: 41 of 19036
+  _RNvMNtCsdfZWD8DztAw_6kernel6deviceNtB2_6Device10get_device 0x45e5767b -> 0xf1ee2669
+  _RNvMNtCsdfZWD8DztAw_6kernel8seq_fileNtB2_7SeqFile11call_printf 0x3f040f58 -> 0x6eb8e90b
+  _RNvMNtNtCsdfZWD8DztAw_6kernel4sync4pollNtB2_9PollTable13register_wait 0x83e11acd -> 0xcd4c47b8
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page10alloc_page 0xfc01dd5a -> 0x7c03512d
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page13fill_zero_raw 0x885debde -> 0x7f6d96f1
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page24copy_from_user_slice_raw 0xe13a623e -> 0x92b765e8
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page3nid 0x83f3da90 -> 0x73982dfc
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page8read_raw 0x6916361e -> 0xa4ed30e7
+  _RNvMs0_NtCsdfZWD8DztAw_6kernel4pageNtB5_4Page9write_raw 0xfcd24654 -> 0xd0cf746e
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task10get_pid_ns 0xb67cfae9 -> 0x01feed67
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task10tgid_nr_ns 0xb35c73d6 -> 0xbdab5266
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task11normal_prio 0x3eb944ca -> 0xe545e890
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task11rlimit_nice 0x3eb944ca -> 0xe545e890
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task13rlimit_rtprio 0x3eb944ca -> 0xe545e890
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task13set_user_nice 0xeb25219a -> 0xf89358c9
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task14signal_pending 0x7da69aed -> 0xf6c3deab
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task22has_capability_noaudit 0x68a94490 -> 0x3f7141f0
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task26sched_setscheduler_nocheck 0x8a88acf0 -> 0x8aa2c8ad
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task3uid 0x0b7f78ce -> 0xe9dbdbd2
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task4euid 0x0b7f78ce -> 0xe9dbdbd2
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task6policy 0x1ca8eb04 -> 0xc754475e
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task7current 0x227c62ad -> 0xc2b21807
+  _RNvMs1_NtCsdfZWD8DztAw_6kernel4taskNtB5_4Task7wake_up 0x037545e4 -> 0x4ad8d4e3
+  _RNvMs5_NtNtCsdfZWD8DztAw_6kernel2fs4fileNtB5_25FileDescriptorReservation10fd_install 0x2f3ab74b -> 0x14e63ff9
+  _RNvNvNtNtCsdfZWD8DztAw_6kernel5kunit5tests1__16KUNIT_TEST_SUITE 0x5c9bc0f7 -> 0xc1235497
+  _RNvNvNtNtCsdfZWD8DztAw_6kernel5kunit5tests1__22KUNIT_TEST_SUITE_ENTRY 0x393b484e -> 0xaba4e90c
+  _RNvNvNtNtNtCsdfZWD8DztAw_6kernel5alloc4kvec5tests1__16KUNIT_TEST_SUITE 0x5c9bc0f7 -> 0xc1235497
+  _RNvNvNtNtNtCsdfZWD8DztAw_6kernel5alloc4kvec5tests1__22KUNIT_TEST_SUITE_ENTRY 0x393b484e -> 0xaba4e90c
+  _RNvXs1C_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_17codetag_type_descNtNtCs3o2tGsuHyou_4core7default7Default7default 0xd54b98cf -> 0xec6fcfd3
+  _RNvXs1J_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_13pid_namespaceNtNtCs3o2tGsuHyou_4core7default7Default7default 0xaa093b4e -> 0x87f9a316
+  _RNvXs1_NtCsdfZWD8DztAw_6kernel4pageNtB5_4PageNtNtNtCs3o2tGsuHyou_4core3ops4drop4Drop4drop 0xdd0cee0f -> 0x939d82e6
+  _RNvXs1h_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB6_12cpu_fp_stateNtNtCs3o2tGsuHyou_4core7default7Default7default 0xd54b98cf -> 0xec6fcfd3
+  _RNvXs3_NtCsdfZWD8DztAw_6kernel4taskNtB5_4TaskNtNtB7_5types16AlwaysRefCounted7dec_ref 0x41ef4dd5 -> 0x21321baf
+  _RNvXs3_NtCsdfZWD8DztAw_6kernel4taskNtB5_4TaskNtNtB7_5types16AlwaysRefCounted7inc_ref 0xa37583c9 -> 0xe4b2e367
+  _RNvXsK_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB5_13restart_blockNtNtCs3o2tGsuHyou_4core7default7Default7default 0xe1f4e06f -> 0x7cbf1884
+  _RNvXsU_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB5_13arm64_ftr_regNtNtCs3o2tGsuHyou_4core7default7Default7default 0xe1f4e06f -> 0x7cbf1884
+  _RNvXsZ_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB5_7pt_regsNtNtCs3o2tGsuHyou_4core7default7Default7default 0xb98e54b6 -> 0xb5d45fc3
+  _RNvXs_NtCsdfZWD8DztAw_6kernel6deviceNtB4_6DeviceNtNtB6_5types16AlwaysRefCounted7dec_ref 0x08d0bb7b -> 0xa8ba6895
+  _RNvXs_NtCsdfZWD8DztAw_6kernel6deviceNtB4_6DeviceNtNtB6_5types16AlwaysRefCounted7inc_ref 0xd23a3521 -> 0xa5402673
+  _RNvXsj_NtCsg7kyWky7wBq_8bindings12bindings_rawNtB5_6moduleNtNtCs3o2tGsuHyou_4core7default7Default7default 0x00910693 -> 0x8ac97d75
+  ... 1 more
+
+(config comparison moved to scripts/phase3b.sh)
+# exit code: 0

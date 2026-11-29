@@ -21,7 +21,10 @@ echo "== per-module symvers lines: $(wc -l < "$OUT/modules.symvers")"
 cat "$OUT/vmlinux.symvers" "$OUT/modules.symvers" > "$OUT/all.symvers"
 
 echo; echo "################ 1. CRC check (stock .ko vs pristine build)"
-python3 -I "$HERE/scripts/check-modules.py" "$OUT/all.symvers" "$S/vendor_dlkm_modules" "$S/system_dlkm_modules" | head -80
+# Write the whole report to a file first: piping straight into `head` kills python with BrokenPipe.
+python3 -I "$HERE/scripts/check-modules.py" "$OUT/all.symvers" "$S/vendor_dlkm_modules" "$S/system_dlkm_modules" > "$OUT/crc-full.txt" 2>&1
+head -80 "$OUT/crc-full.txt"
+echo "(full list: $OUT/crc-full.txt, $(wc -l < "$OUT/crc-full.txt") lines)"
 
 echo; echo "################ 2. identical files"
 same=0; diff=0; missing=0; : > "$OUT/different.txt"
@@ -37,5 +40,13 @@ echo "first different:"; head -10 "$OUT/different.txt"
 echo; echo "################ 3. vermagic"
 s1="$(find "$S/vendor_dlkm_modules" -name '*.ko' | head -1)"; b1="$D/$(basename "$s1")"
 for f in "$s1" "$b1"; do [ -f "$f" ] && { echo "$f"; strings -n 8 "$f" | grep -m1 '^vermagic='; }; done
+
+# 4. which exported symbols changed CRC compared with the pristine build (only when this is NOT the pristine run)
+REF="${REFERENCE:-$HOME/pristine-perf/symvers/all.symvers}"
+if [ "$PR" != "$HOME/pristine-perf" ] && [ -f "$REF" ]; then
+  echo; echo "################ 4. exported symbols whose CRC differs from the pristine build"
+  python3 -I "$HERE/scripts/symvers-diff.py" "$REF" "$OUT/all.symvers" > "$OUT/symvers-diff.txt" 2>&1
+  head -60 "$OUT/symvers-diff.txt"
+fi
 
 echo; echo "(config comparison moved to scripts/phase3b.sh)"

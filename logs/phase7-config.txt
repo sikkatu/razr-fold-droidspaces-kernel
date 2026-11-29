@@ -1,0 +1,18 @@
+# 2026-11-29T17:48:07Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ scripts/check-config.sh /home/de/ds2-perf/dist/Image
+>> /home/de/ds2-perf/dist/Image  (2327 options set)
+  OK    SYSVIPC
+  OK    POSIX_MQUEUE
+  OK    IPC_NS
+  OK    PID_NS
+  OK    DEVTMPFS
+  OK    NETFILTER_XT_MATCH_ADDRTYPE
+  OK    USER_NS
+  OK    IP6_NF_NAT
+  OK    IP6_NF_TARGET_MASQUERADE
+  OK    NETFILTER_XT_TARGET_LOG
+  OK    NETFILTER_XT_MATCH_RECENT
+  OK    TMPFS_POSIX_ACL
+  OK    TMPFS_XATTR
+ALL OPTIONS PRESENT
+# exit code: 0
