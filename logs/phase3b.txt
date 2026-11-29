@@ -1,0 +1,35 @@
+# 2026-11-29T15:59:06Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ scripts/phase3b.sh
+################ 1. task_struct: stock BTF vs /home/de/pristine-perf/dist/vmlinux
+check-abi exit: 1
+21c21
+<  struct sched_entity se __attribute__((__aligned__(64))); /* 192 320 */
+---
+>  struct sched_entity se; /* 192 320 */
+61c61
+<  struct rb_node pushable_dl_tasks; /* 1648 24 */
+---
+>  struct rb_node pushable_dl_tasks __attribute__((__aligned__(8))); /* 1648 24 */
+212c212
+<  struct callback_head rcu; /* 3200 16 */
+---
+>  struct callback_head rcu __attribute__((__aligned__(8))); /* 3200 16 */
+!! task_struct layout differs (see diff above). Members after the first difference moved.
+
+################ 2. config: stock config.gz vs config embedded in /home/de/pristine-perf/dist/Image
+embedded config lines: 8055
+differing lines: 13   (stock-only '<': 6, built-only '>': 7)
+< # CONFIG_DEBUG_INFO_COMPRESSED_NONE is not set
+> CONFIG_DEBUG_INFO_COMPRESSED_NONE=y
+< CONFIG_DEBUG_INFO_COMPRESSED_ZSTD=y
+> # CONFIG_DEBUG_INFO_COMPRESSED_ZSTD is not set
+> # CONFIG_GKI_HACKS_FOR_DEBUG_CONFIG is not set
+< CONFIG_MODULE_SIG_PROTECT_LIST="protected_module_names_list"
+< CONFIG_MODULE_SIG_PROTECT=y
+> CONFIG_MODULE_SIG_PROTECT_LIST=""
+> # CONFIG_QCOM_VM_MEMORY_FEATURES_NONGKI is not set
+> # CONFIG_SWIOTLB_NONLINEAR is not set
+< CONFIG_TRIM_UNUSED_KSYMS=y
+> # CONFIG_TRIM_UNUSED_KSYMS is not set
+< CONFIG_UNUSED_KSYMS_WHITELIST="abi_symbollist.raw"
+# exit code: 0

@@ -3,7 +3,6 @@
 #   1. symbol CRCs (vmlinux __crc_* symbols + per-module *_Module.symvers) vs CRCs stored in stock .ko files
 #   2. byte-identical modules (same name, same sha256)
 #   3. vermagic tail of one stock vs one built module
-#   4. kernel .config vs stock/config.gz (if present)
 # Usage: scripts/run-logged.sh phase3-crc scripts/phase3-crc.sh      (needs stock/ next to this repo)
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -39,10 +38,4 @@ echo; echo "################ 3. vermagic"
 s1="$(find "$S/vendor_dlkm_modules" -name '*.ko' | head -1)"; b1="$D/$(basename "$s1")"
 for f in "$s1" "$b1"; do [ -f "$f" ] && { echo "$f"; strings -n 8 "$f" | grep -m1 '^vermagic='; }; done
 
-echo; echo "################ 4. .config vs stock config.gz"
-if [ -f "$S/config.gz" ]; then
-  zcat "$S/config.gz" | grep -E '^(CONFIG_|# CONFIG_.* is not set)' | sort > "$OUT/stock.config"
-  grep -E '^(CONFIG_|# CONFIG_.* is not set)' "$D/.config" | sort > "$OUT/built.config"
-  diff "$OUT/stock.config" "$OUT/built.config" | grep -c '^[<>]' | sed 's/^/differing lines: /'
-  diff "$OUT/stock.config" "$OUT/built.config" | head -60
-else echo "(no stock/config.gz - skipped)"; fi
+echo; echo "(config comparison moved to scripts/phase3b.sh)"
