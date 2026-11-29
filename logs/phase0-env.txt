@@ -1,0 +1,17 @@
+# 2026-11-29T14:38:49Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash -c uname -m; nproc; free -g; df -h ~; python3 --version; git --version; for t in repo patch pahole curl; do printf "%s: " $t; command -v $t || echo MISSING; done; git ls-remote https://android.googlesource.com/kernel/manifest refs/heads/common-android16-6.12
+x86_64
+24
+               total        used        free      shared  buff/cache   available
+Mem:             789         580          85         467         596         209
+Swap:              0           0           0
+Filesystem                   Size  Used Avail Use% Mounted on
+/dev/mapper/220video--vg-os  3.9T  2.2T  1.6T  59% /
+Python 3.13.15
+git version 2.53.0
+repo: MISSING
+patch: /usr/bin/patch
+pahole: /usr/bin/pahole
+curl: /usr/bin/curl
+1e6983be370c1baf010f37ca80f93abb419ebc39	refs/heads/common-android16-6.12
+# exit code: 0

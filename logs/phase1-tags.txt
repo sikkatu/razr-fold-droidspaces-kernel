@@ -1,4 +1,4 @@
-# 2026-11-29T14:25:33Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# 2026-11-29T14:25:33Z  cwd=/home/user/razr-fold-droidspaces-kernel
 # $ scripts/verify-tags.sh
 49d57031b25ce1587c0bc107ab5afd6a35b9f834  kernel-common                                           refs/tags/MMI-W3WBS36.36-123-2-1
 1d35325acb886edcd434e028febf09ccbb88a756  kernel_platform-build-kernel                            refs/tags/MMI-W3WB36.36-48-5
