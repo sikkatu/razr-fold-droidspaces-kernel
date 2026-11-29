@@ -1,0 +1,51 @@
+# 2026-11-29T18:27:25Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash -c 
+UB=$(find ~/kp-canoe/kernel_platform/tools ~/kp-canoe/kernel_platform/prebuilts -maxdepth 6 \( -name unpack_bootimg -o -name unpack_bootimg.py \) -type f 2>/dev/null | head -1); echo "unpack_bootimg: $UB"
+for f in stock/boot.img ~/ds2-perf/dist/boot.img; do
+  d=$(mktemp -d); echo; echo "=========== $f"; ls -l $f
+  python3 $UB --boot_img $f --out $d 2>&1
+  echo "--- mkbootimg args:"; python3 $UB --boot_img $f --out $d --format=mkbootimg 2>&1
+  echo "--- kernel:"; ls -l $d/kernel; file $d/kernel | cut -c1-160
+  echo "--- binder.impl in file:"; strings -a -t d $f | grep "binder[.]impl" | cut -c1-300
+done
+
+unpack_bootimg: /home/de/kp-canoe/kernel_platform/tools/mkbootimg/unpack_bootimg.py
+
+=========== stock/boot.img
+-rw-r--r-- 1 de de 100663296 Nov 29 21:18 stock/boot.img
+boot magic: ANDROID!
+kernel_size: 40028672
+ramdisk size: 0
+os version: None
+os patch level: None
+boot image header version: 4
+command line args: 
+boot.img signature size: 0
+--- mkbootimg args:
+--header_version 4 --kernel /tmp/tmp.bZ7ncsBLhv/kernel --ramdisk /tmp/tmp.bZ7ncsBLhv/ramdisk --cmdline ''
+--- kernel:
+-rw-rw-r-- 1 de de 40028672 Nov 30 01:27 /tmp/tmp.bZ7ncsBLhv/kernel
+/tmp/tmp.bZ7ncsBLhv/kernel: Linux kernel ARM64 boot executable Image, little-endian, 4K pages
+--- binder.impl in file:
+20633560 binder.impl
+24065183 4binder: Using C Binder even though binder.impl=rust is set.
+
+=========== /home/de/ds2-perf/dist/boot.img
+-rw-r--r-- 1 de de 100663296 Nov 30 00:48 /home/de/ds2-perf/dist/boot.img
+boot magic: ANDROID!
+kernel_size: 40688128
+ramdisk size: 0
+os version: None
+os patch level: None
+boot image header version: 4
+command line args: 
+boot.img signature size: 0
+--- mkbootimg args:
+--header_version 4 --kernel /tmp/tmp.B5mw77VDQB/kernel --ramdisk /tmp/tmp.B5mw77VDQB/ramdisk --cmdline ''
+--- kernel:
+-rw-rw-r-- 1 de de 40688128 Nov 30 01:27 /tmp/tmp.B5mw77VDQB/kernel
+/tmp/tmp.B5mw77VDQB/kernel: Linux kernel ARM64 boot executable Image, little-endian, 4K pages
+--- binder.impl in file:
+20768664 binder.impl
+24366641 4binder: Using C Binder even though binder.impl=rust is set.
+# exit code: 0
