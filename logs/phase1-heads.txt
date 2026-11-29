@@ -1,0 +1,10 @@
+# 2026-11-29T14:57:42Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash -c cd ~/kp-canoe/kernel_platform; for d in common soc-repo soc-repo/arch/arm64/boot/dts/vendor build/kernel motorola/kernel/modules; do printf "%-45s " $d; git -C $d rev-parse HEAD; done; git -C common log -1 --format="%s"; git -C common rev-list --count 74ad4605221549423a507537bdd3503ee11d38e2..HEAD 2>&1 | tail -1
+common                                        49d57031b25ce1587c0bc107ab5afd6a35b9f834
+soc-repo                                      6832605117e7cdaa7750fded0d89fcc6cabcbb7b
+soc-repo/arch/arm64/boot/dts/vendor           7f20a316baa8dc569f7b2237e44a885d058dd46f
+build/kernel                                  1d35325acb886edcd434e028febf09ccbb88a756
+motorola/kernel/modules                       7d40e25aef5f3792d7a5a7fe4c8f7d9dae0765dc
+Merge source code with GKI android16-6.12-2025-09_r37 for Horizon
+fatal: Invalid revision range 74ad4605221549423a507537bdd3503ee11d38e2..HEAD
+# exit code: 0

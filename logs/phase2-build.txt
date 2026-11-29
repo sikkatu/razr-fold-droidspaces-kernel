@@ -1,0 +1,26 @@
+# 2026-11-29T15:00:57Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash scripts/build.sh perf /home/de/kp-canoe
+>> generating moto_product.bzl via build_kernel_product.sh blanc_g canoe perf
+moto product : LOCAL_TARGET_PRODUCT=blanc_g TARGET_PRODUCT_NAME=blanc TARGET_PRODUCT_TYPE=g BOARD_KERNEL_TARGET=canoe BOARD_KERNEL_VARIANT=perf
+kernel_platform/soc-repo/moto_product.bzl doesn't exist, create it
+>> moto_product.bzl:
+     # this is auto generated moto kernel product config
+     mmi_product_name = "blanc"
+     mmi_product_type = "g"
+     build_target = "canoe"
+     build_variant = "perf"
+>> generating ext_config .bzl via build_defconfig.sh canoe perf blanc_g
+moto fragment config: MSM_ARCH=canoe LOCAL_TARGET_PRODUCT=blanc_g TARGET_PRODUCT_NAME=blanc TARGET_PRODUCT_TYPE=g
+apply_fragment: kernel_platform/soc-repo/configs/ext_config/moto-canoe.config
+apply_fragment: kernel_platform/soc-repo/configs/ext_config/moto-canoe-blanc.config
+apply_fragment: kernel_platform/soc-repo//configs/ext_config/moto-canoe-perf.config
+MOTO_TARGET_DEFCONFIG_PERF=kernel_platform/soc-repo//configs/ext_config/moto_perf_config.bzl MOTO_DEFCONFIG_FRAGMENTS= kernel_platform/soc-repo/configs/ext_config/moto-canoe.config kernel_platform/soc-repo/configs/ext_config/moto-canoe-blanc.config kernel_platform/soc-repo//configs/ext_config/moto-canoe-perf.config
+kernel_platform/soc-repo//configs/ext_config/moto_perf_config.bzl doesn't exist, create it
+apply_fragment: kernel_platform/soc-repo/configs/ext_config/moto-canoe.config
+apply_fragment: kernel_platform/soc-repo/configs/ext_config/moto-canoe-blanc.config
+apply_fragment: kernel_platform/soc-repo//configs/ext_config/debug-canoe.config
+MOTO_TARGET_DEFCONFIG_CONSOLIDATE=kernel_platform/soc-repo//configs/ext_config/moto_consolidate_config.bzl MOTO_DEFCONFIG_FRAGMENTS= kernel_platform/soc-repo/configs/ext_config/moto-canoe.config kernel_platform/soc-repo/configs/ext_config/moto-canoe-blanc.config kernel_platform/soc-repo//configs/ext_config/debug-canoe.config
+kernel_platform/soc-repo//configs/ext_config/moto_consolidate_config.bzl doesn't exist, create it
+ln: ./motorola: cannot overwrite directory
+scripts/build.sh: line 87: cd: scripts/..: No such file or directory
+# exit code: 1
