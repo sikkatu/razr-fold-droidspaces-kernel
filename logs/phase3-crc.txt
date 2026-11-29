@@ -1,0 +1,96 @@
+# 2026-11-29T15:50:38Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ scripts/phase3-crc.sh
+vmlinux-symvers: 18164 symbols
+== vmlinux exported symbols with CRC: 18164
+0x6fe9da49	system_state	vmlinux	EXPORT_SYMBOL	
+0x3239fbdb	static_key_initialized	vmlinux	EXPORT_SYMBOL	
+0xf296206e	reset_devices	vmlinux	EXPORT_SYMBOL	
+== per-module symvers lines: 1854
+
+################ 1. CRC check (stock .ko vs pristine build)
+modules checked: 431   fully matching: 431   with mismatches: 0   unreadable: 0
+symbols not in Module.symvers (exported by other modules, not checked): 890
+
+################ 2. identical files
+same sha256: 0   different: 203   stock modules not in built dist: 228
+first different:
+qmi_helpers.ko
+phy-msm-snps-hs.ko
+msm_show_resume_irq.ko
+sys_pm_vx.ko
+qti-fixed-regulator.ko
+drm_display_helper.ko
+msm_memshare.ko
+qpace_drv.ko
+qcom-i2c-pmic.ko
+phy-qcom-eusb2-repeater.ko
+
+################ 3. vermagic
+/home/de/razr-fold-droidspaces-kernel/stock/vendor_dlkm_modules/qmi_helpers.ko
+vermagic=6.12.38-android16-5-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+/home/de/pristine-perf/dist/qmi_helpers.ko
+vermagic=6.12.38-android16-5-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+
+################ 4. .config vs stock config.gz
+differing lines: 1093
+193a194
+> CONFIG_ARCH_ALOR=y
+199a201
+> # CONFIG_ARCH_BENGAL is not set
+204a207,208
+> CONFIG_ARCH_CANOE=y
+> CONFIG_ARCH_CHORA=y
+207a212
+> # CONFIG_ARCH_DIREWOLF is not set
+262a268,270
+> # CONFIG_ARCH_KHAJE is not set
+> # CONFIG_ARCH_LAHAINA is not set
+> # CONFIG_ARCH_LEMANS is not set
+264a273
+> # CONFIG_ARCH_MALABAR is not set
+273a283,284
+> # CONFIG_ARCH_MONACO_AUTO is not set
+> # CONFIG_ARCH_MONACO is not set
+274a286
+> # CONFIG_ARCH_NORD is not set
+277a290,291
+> # CONFIG_ARCH_PIKACHU is not set
+> # CONFIG_ARCH_PINEAPPLE is not set
+280a295
+> # CONFIG_ARCH_QTI_VM is not set
+284a300,301
+> # CONFIG_ARCH_SERAPH is not set
+> # CONFIG_ARCH_SHIKRA is not set
+289a307
+> # CONFIG_ARCH_SUN is not set
+330a349
+> # CONFIG_ARCH_VIENNA is not set
+343a363,364
+> # CONFIG_ARCH_X1E80100 is not set
+> # CONFIG_ARCH_X1P42100 is not set
+344a366
+> # CONFIG_ARCH_YUPIK is not set
+449c471,474
+< # CONFIG_ARM_QCOM_CPUFREQ_HW is not set
+---
+> CONFIG_ARM_QCOM_CPUFREQ_HW_DEBUG=m
+> CONFIG_ARM_QCOM_CPUFREQ_HW=m
+> # CONFIG_ARM_QCOM_CPUFREQ_NVMEM is not set
+> # CONFIG_ARM_QCOM_CPUFREQ_THERMAL is not set
+474c499,503
+< # CONFIG_ARM_SMMU is not set
+---
+> CONFIG_ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT=y
+> CONFIG_ARM_SMMU=m
+> CONFIG_ARM_SMMU_PMU=m
+> CONFIG_ARM_SMMU_QCOM=m
+> # CONFIG_ARM_SMMU_SELFTEST is not set
+524a554
+> # CONFIG_AVR_DTB is not set
+544a575
+> CONFIG_BACKLIGHT_QCOM_SPMI_WLED=m
+561a593
+> # CONFIG_BATTERY_PM8916_BMS_VM is not set
+596a629
+> CONFIG_BLANC_DTB=y
+# exit code: 141
