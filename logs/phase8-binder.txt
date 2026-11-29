@@ -1,0 +1,41 @@
+# 2026-11-29T18:14:28Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash -c 
+S=stock; D=~/ds2-perf/dist
+echo "== stock config: binder/rust"; zcat $S/config.gz | grep -E "ANDROID_BINDER|^CONFIG_RUST="
+echo "== binder.impl in stock boot.img cmdline:"; strings -a $S/boot.img | grep -o "binder[.]impl=[a-z]*" | sort | uniq -c
+echo "== rust_binder in stock module lists:"; grep -rn "rust_binder" $S --include="modules.*" | head -5
+echo "== stock contents:"; ls $S; for d in $S/*/; do echo "$d: $(find $d -name "*.ko" | wc -l) ko, $(ls $d | grep -c "^modules") lists"; done
+echo "== new build:"; cat $D/board_extra_cmdline_canoe_perf; echo; grep -n rust_binder $D/*modules.load | head -5
+echo "== rust_binder.ko (stock):"; strings -a $(find $S -name rust_binder.ko | head -1) | grep -E "^(depends|vermagic|license)="
+
+== stock config: binder/rust
+CONFIG_RUST=y
+CONFIG_ANDROID_BINDER_IPC=y
+CONFIG_ANDROID_BINDERFS=y
+CONFIG_ANDROID_BINDER_DEVICES="binder,hwbinder,vndbinder"
+CONFIG_ANDROID_BINDER_IPC_RUST=m
+# CONFIG_ANDROID_BINDER_IPC_RUST_DUMMY is not set
+# CONFIG_ANDROID_BINDER_IPC_SELFTEST is not set
+== binder.impl in stock boot.img cmdline:
+      1 binder.impl=rust
+== rust_binder in stock module lists:
+stock/vendor_dlkm_modules/modules.dep:1:/system/lib/modules/rust_binder.ko:
+stock/system_dlkm_modules/modules.dep:1:/system/lib/modules/rust_binder.ko:
+== stock contents:
+boot.img
+btf-vmlinux.bin
+config.gz
+system_dlkm_modules
+vendor_dlkm_modules
+stock/system_dlkm_modules/: 103 ko, 4 lists
+stock/vendor_dlkm_modules/: 328 ko, 5 lists
+== new build:
+nosoftlockup console=ttynull qcom_geni_serial.con_enabled=0
+
+/home/de/ds2-perf/dist/system_dlkm.flatten.modules.load:47:rust_binder.ko
+/home/de/ds2-perf/dist/system_dlkm.modules.load:47:kernel/drivers/android/rust_binder.ko
+== rust_binder.ko (stock):
+license=GPL
+depends=
+vermagic=6.12.38-android16-5-gc11e7c3c844a-ab16026945-4k SMP preempt mod_unload modversions aarch64
+# exit code: 0
