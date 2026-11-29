@@ -1,0 +1,185 @@
+# 2026-11-29T16:52:33Z  cwd=/home/de/razr-fold-droidspaces-kernel
+# $ bash -c 
+D=~/ds-perf/dist; S=stock; KP=~/kp-canoe/kernel_platform
+echo "== where are these modules?"
+for m in camera.ko msm_kgsl.ko cnss2.ko moto_sched.ko msm_drm.ko bluetooth.ko rust_binder.ko; do echo "-- $m"; timeout 300 find $KP -name $m 2>/dev/null | head -3; done
+echo "== module lists (lines)"; wc -l $D/vendor_dlkm.modules.load $D/system_dlkm.modules.load $D/modules.load $S/vendor_dlkm_modules/modules.load $S/system_dlkm_modules/modules.load 2>&1
+echo "== system_dlkm staging archive: $(tar tzf $D/system_dlkm_staging_archive.tar.gz | grep -c "\.ko$") .ko"
+find ~/ds-perf -name "*.ko" | sed "s#.*/##" | sort -u > /tmp/built.txt
+tar tzf $D/system_dlkm_staging_archive.tar.gz | grep "\.ko$" | sed "s#.*/##" | sort -u > /tmp/sys.txt
+find $S/vendor_dlkm_modules $S/system_dlkm_modules -name "*.ko" | sed "s#.*/##" | sort -u > /tmp/stock.txt
+cat /tmp/built.txt /tmp/sys.txt | sort -u > /tmp/allbuilt.txt
+echo "== stock modules still NOT covered: $(comm -13 /tmp/allbuilt.txt /tmp/stock.txt | wc -l)"
+comm -13 /tmp/allbuilt.txt /tmp/stock.txt | head -200
+== where are these modules?
+-- camera.ko
+-- msm_kgsl.ko
+-- cnss2.ko
+-- moto_sched.ko
+-- msm_drm.ko
+-- bluetooth.ko
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/execroot/_main/bazel-out/k8-fastbuild/bin/common/kernel_aarch64/unstripped/bluetooth.ko
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/execroot/_main/bazel-out/k8-fastbuild/bin/common/kernel_aarch64/net/bluetooth/bluetooth.ko
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/execroot/_main/bazel-out/k8-fastbuild/bin/common/kernel_aarch64_modules_install/staging/lib/modules/6.12.38-android16-5-maybe-dirty-4k/kernel/net/bluetooth/bluetooth.ko
+-- rust_binder.ko
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/execroot/_main/bazel-out/k8-fastbuild/bin/common/kernel_aarch64/unstripped/rust_binder.ko
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/execroot/_main/bazel-out/k8-fastbuild/bin/common/kernel_aarch64/drivers/android/rust_binder.ko
+/home/de/kp-canoe/kernel_platform/soc-repo/bazel-cache/f2928bc5deb32abd76dee50510c15db0/execroot/_main/bazel-out/k8-fastbuild/bin/common/kernel_aarch64_modules_install/staging/lib/modules/6.12.38-android16-5-maybe-dirty-4k/kernel/drivers/android/rust_binder.ko
+== module lists (lines)
+  201 /home/de/ds-perf/dist/vendor_dlkm.modules.load
+   82 /home/de/ds-perf/dist/system_dlkm.modules.load
+  117 /home/de/ds-perf/dist/modules.load
+  901 stock/vendor_dlkm_modules/modules.load
+    0 stock/system_dlkm_modules/modules.load
+ 1301 total
+== system_dlkm staging archive: 164 .ko
+== stock modules still NOT covered: 148
+adsp_loader_dlkm.ko
+audio_pkt_dlkm.ko
+audio_prm_dlkm.ko
+audpkt_ion_dlkm.ko
+bm_adsp_ulog.ko
+btfmcodec.ko
+btfm_slim_codec.ko
+bt_fm_swr.ko
+btpower.ko
+cam_aw37004_2nd.ko
+cam_aw37004.ko
+camera.ko
+clk-gate_test.ko
+clk_kunit_helpers.ko
+clk-test.ko
+cnss2.ko
+cnss_nl.ko
+cnss_plat_ipc_qmi_svc.ko
+cnss_prealloc.ko
+cnss_utils.ko
+dev_addr_lists_test.ko
+ext4-inode-test.ko
+fat_test.ko
+frpc-adsprpc.ko
+goodix_brl_thp.ko
+goodix_fod_mmi.ko
+gpio-aw95016.ko
+gpr_dlkm.ko
+gsim.ko
+hall_phone_case.ko
+hdcp_qseecom_dlkm.ko
+hdmi_dlkm.ko
+hid-uclogic-test.ko
+icnss2.ko
+iio-test-format.ko
+input_test.ko
+ipam.ko
+ipanetm.ko
+ipclite.ko
+ipclite_test.ko
+kunit-example-test.ko
+kunit.ko
+kunit-test.ko
+lib_test.ko
+lpass_bt_swr_dlkm.ko
+lpass_cdc_dlkm.ko
+lpass_cdc_rx_macro_dlkm.ko
+lpass_cdc_tx_macro_dlkm.ko
+lpass_cdc_va_macro_dlkm.ko
+lpass_cdc_wsa2_macro_dlkm.ko
+lpass_cdc_wsa_macro_dlkm.ko
+machine_dlkm.ko
+mbhc_dlkm.ko
+mmi_annotate.ko
+mmi_glink_charger.ko
+mmi_info.ko
+mmi_relay.ko
+mmi_stow.ko
+mmi_sys_temp.ko
+mm_tune.ko
+moto_binder.ko
+moto_f_usbnet.ko
+moto_mmap_fault.ko
+moto_reboot_reason.ko
+moto_sched.ko
+moto_swap5.ko
+msm_drm.ko
+msm-eva.ko
+msm_ext_display.ko
+msm_hfi_core.ko
+msm_hw_fence.ko
+msm_kgsl.ko
+msm-mmrm.ko
+msm_video.ko
+nxp-nci.ko
+of_kunit_helpers.ko
+pinctrl_lpi_dlkm.ko
+platform-test.ko
+q6_dlkm.ko
+q6_notifier_dlkm.ko
+q6_pdr_dlkm.ko
+qbt_handler.ko
+qca_cld3_peach_v2.ko
+qce50_dlkm.ko
+qcedev-mod_dlkm.ko
+qcrypto-msm_dlkm.ko
+qmp_dlkm.ko
+qpnp_adaptive_charge.ko
+qrng_dlkm.ko
+qti_glink_charger_v2.ko
+radio-i2c-rtc6226-qca.ko
+regmap-kunit.ko
+regmap-ram.ko
+regmap-raw-ram.ko
+rmnet_aps.ko
+rmnet_core.ko
+rmnet_ctl.ko
+rmnet_mem.ko
+rmnet_offload.ko
+rmnet_perf.ko
+rmnet_perf_tether.ko
+rmnet_sch.ko
+rmnet_shs.ko
+rmnet_wlan.ko
+sdca_registers_dlkm.ko
+sensors_class.ko
+simple_amp_dlkm.ko
+smcinvoke_dlkm.ko
+smem-mailbox.ko
+smmu_proxy_dlkm.ko
+snd_event_dlkm.ko
+soc-topology-test.ko
+soc-utils-test.ko
+spf_core_dlkm.ko
+spi_cnss_proto.ko
+stm_nfc_i2c.ko
+stm_st54se_gpio.ko
+stub_dlkm.ko
+swr_ctrl_dlkm.ko
+swr_dlkm.ko
+swr_dmic_dlkm.ko
+swr_haptics_dlkm.ko
+sx937x_multi.ko
+synaptics_tcm2.ko
+sync_fence.ko
+synx-driver.ko
+tfa98xx_dlkm.ko
+time_test.ko
+tmecom-intf_dlkm.ko
+touchscreen_mmi.ko
+tz_log_dlkm.ko
+utags.ko
+watchdogtest.ko
+wcd9378_dlkm.ko
+wcd9378_slave_dlkm.ko
+wcd937x_dlkm.ko
+wcd937x_slave_dlkm.ko
+wcd938x_dlkm.ko
+wcd938x_slave_dlkm.ko
+wcd939x_dlkm.ko
+wcd939x_slave_dlkm.ko
+wcd9xxx_dlkm.ko
+wcd_core_dlkm.ko
+wlan_firmware_service.ko
+wonder.ko
+wsa883x_dlkm.ko
+wsa884x_dlkm.ko
+wsa885x_i2c_dlkm.ko
+# exit code: 0
