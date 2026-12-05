@@ -19,6 +19,8 @@ Motorola исходного тега. Ниже пошаговая инструк
 
 Картинка сверху показывает цель. Что работает сегодня, написано ниже.
 
+**Нужно только установить?** Собирать ничего не нужно: см. [Быструю установку](#quick-install).
+
 ## Статус
 
 | | |
@@ -31,6 +33,70 @@ Motorola исходного тега. Ниже пошаговая инструк
 | ✅ | Прошито постоянно на телефоне автора: после обычной перезагрузки контейнер Debian 13 и его терминал работают из приложения Droidspaces. **Установите ядро постоянно и перезагрузитесь до первого запуска контейнера** (см. [раздел 12](#known-issue)). |
 | ✅ | Проверено внутри контейнера Debian 13: `systemctl is-system-running` = `running`, упавших юнитов нет, SysV общая память и семафоры создаются и удаляются, overlayfs и cgroup v2 есть. |
 | ✅ | Docker 26.1.5 (`docker.io` из Debian 13) работает внутри контейнера с драйвером `overlay2` на cgroup v2, `docker run hello-world` проходит. Docker предупреждает, что лимиты памяти, CPU и IO недоступны: контроллеры cgroup не переданы внутрь контейнера, поэтому `--memory` и `--cpus` ничего не ограничивают. |
+
+<a id="quick-install"></a>
+## Быстрая установка: готовое ядро (без сборки)
+
+Для тех, кому нужен только Droidspaces на этом телефоне. `boot.img` из [последнего релиза](https://github.com/sikkatu/razr-fold-droidspaces-kernel/releases/latest) это ядро, собранное
+из этого репозитория, поэтому машина для сборки и части B и C не нужны.
+
+**Понадобится:** razr fold на сборке `W3WBS36.36-123-2-1` с разблокированным загрузчиком (разблокировка стирает
+телефон), root через [APatch](https://github.com/bmax121/APatch), USB-кабель, `adb` + `fastboot` на компьютере и
+[приложение Droidspaces](https://github.com/ravindu644/Droidspaces-OSS/releases). На любой другой сборке не прошивайте: стоковые модули не совпадут, и телефон уйдёт в
+bootloop.
+
+**1. Проверьте сборку и сделайте бэкап `boot`.** Бэкап это ваш откат.
+
+```bash
+adb devices                                         # the phone must be listed as "device"
+adb shell getprop | grep -F W3WBS36.36-123-2-1      # must print at least one line
+S=$(adb shell getprop ro.boot.slot_suffix | tr -d '\r'); echo "active slot suffix: $S"      # _a or _b
+adb shell "su -c 'dd if=/dev/block/by-name/boot$S of=/sdcard/Download/boot${S}_backup.img bs=4M'"
+adb pull /sdcard/Download/boot${S}_backup.img ~/boot${S}_backup.img && sha256sum ~/boot${S}_backup.img
+```
+
+**2. Скачайте образ.** Возьмите `.img` и `.sha256` из [последнего релиза](https://github.com/sikkatu/razr-fold-droidspaces-kernel/releases/latest), проверьте контрольную сумму и скопируйте
+файл на телефон. Это **непропатченный** образ, root в нём ещё нет.
+
+```bash
+F=boot-blanc_g-W3WBS36.36-123-2-1-droidspaces.img    # the name of the file you downloaded
+cd ~/Downloads && sha256sum -c $F.sha256              # must print: OK
+adb push ~/Downloads/$F /sdcard/Download/boot_ds.img
+```
+
+**3. Пропатчьте его APatch.** На телефоне откройте APatch, нажмите **Install** (значок патча), выберите `boot_ds.img`,
+введите ваш SuperKey и дождитесь «success». (Пока телефон работает на другом ядре, менеджер пишет «not installed», это
+нормально.) Затем заберите результат:
+
+```bash
+P=$(adb shell 'ls -t /sdcard/Download/apatch_patched_*.img | head -1' | tr -d '\r'); echo "$P"
+adb pull "$P" ~/boot_ds_apatch.img
+```
+
+**4. Прошейте в активный слот и перезагрузитесь.** Прошивайте только `boot`. Чтобы сначала проверить без записи, вместо
+строки с `flash` выполните `fastboot boot ~/boot_ds_apatch.img`: следующая перезагрузка вернёт старое ядро.
+
+```bash
+adb reboot bootloader
+fastboot getvar current-slot                          # prints: current-slot: a   (or b)
+fastboot flash boot_a ~/boot_ds_apatch.img            # use the slot printed above
+fastboot reboot
+```
+
+**5. Установите Droidspaces.** Установите APK из [релизов Droidspaces](https://github.com/ravindu644/Droidspaces-OSS/releases), дайте root и дождитесь, пока приложение
+поставит бэкенд. Затем оно попросит перезагрузку: **согласитесь, она обязательна**, иначе контейнеры выходят сразу после
+старта. После перезагрузки проверьте ядро и возможности:
+
+```bash
+adb shell 'su -c "uname -r; /data/local/Droidspaces/bin/droidspaces check"'
+```
+
+Ожидается: `6.12.38-android16-5-maybe-dirty-4k` и все пункты MUST HAVE и RECOMMENDED найдены (Macvlan и Process limit
+отсутствуют намеренно). Затем создайте контейнер в приложении, например Debian 13.
+
+**Если телефон не загружается или нужно вернуть стоковое ядро,** прошейте бэкап из шага 1: см. [часть F](#part-f).
+После OTA-обновления это ядро перестаёт подходить телефону: не прошивайте его поверх другой сборки. Полная инструкция
+ниже нужна только тем, кто хочет собрать ядро сам.
 
 ## Содержание
 

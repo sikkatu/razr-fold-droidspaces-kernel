@@ -19,6 +19,8 @@
 
 上方图片展示的是目标效果。目前实际可用的内容见下表。
 
+**只想直接使用？** 不需要构建任何东西：见[快速安装](#quick-install)。
+
 ## 当前状态
 
 | | |
@@ -31,6 +33,65 @@
 | ✅ | 已在作者的手机上永久刷入：正常重启后，Droidspaces 应用中的 Debian 13 容器及其终端可以运行。**请先永久安装内核并重启，再首次启动容器**（见[第 12 节](#known-issue)）。 |
 | ✅ | 已在 Debian 13 容器内检查：`systemctl is-system-running` 为 `running`，没有失败的单元；SysV 共享内存和信号量可以创建和删除；overlayfs 和 cgroup v2 均存在。 |
 | ✅ | Docker 26.1.5（Debian 13 的 `docker.io`）可在容器内运行，存储驱动为 cgroup v2 上的 `overlay2`，`docker run hello-world` 成功。Docker 警告内存、CPU 和 IO 限制不可用：cgroup 控制器没有委派到容器内，因此 `--memory` 和 `--cpus` 不会产生限制。 |
+
+<a id="quick-install"></a>
+## 快速安装：使用预编译内核（无需构建）
+
+适合只想在这台手机上使用 Droidspaces 的人。[最新发布](https://github.com/sikkatu/razr-fold-droidspaces-kernel/releases/latest)里的 `boot.img` 就是由本仓库构建的内核，所以不需要构建机器，
+也可以跳过 B 和 C 部分。
+
+**你需要：** 系统版本为 `W3WBS36.36-123-2-1` 的 razr fold，已解锁 Bootloader（解锁会清除手机数据），通过
+[APatch](https://github.com/bmax121/APatch) 获取的 root，USB 数据线，电脑上的 `adb` 和 `fastboot`，以及
+[Droidspaces 应用](https://github.com/ravindu644/Droidspaces-OSS/releases)。在其他版本上不要刷机：原厂模块无法匹配，手机会 bootloop。
+
+**1. 检查版本并备份 `boot`。** 备份就是你的回滚手段。
+
+```bash
+adb devices                                         # the phone must be listed as "device"
+adb shell getprop | grep -F W3WBS36.36-123-2-1      # must print at least one line
+S=$(adb shell getprop ro.boot.slot_suffix | tr -d '\r'); echo "active slot suffix: $S"      # _a or _b
+adb shell "su -c 'dd if=/dev/block/by-name/boot$S of=/sdcard/Download/boot${S}_backup.img bs=4M'"
+adb pull /sdcard/Download/boot${S}_backup.img ~/boot${S}_backup.img && sha256sum ~/boot${S}_backup.img
+```
+
+**2. 下载镜像。** 从[最新发布](https://github.com/sikkatu/razr-fold-droidspaces-kernel/releases/latest)下载 `.img` 和 `.sha256`，校验后复制到手机。这是**未打补丁**的镜像，还没有 root。
+
+```bash
+F=boot-blanc_g-W3WBS36.36-123-2-1-droidspaces.img    # the name of the file you downloaded
+cd ~/Downloads && sha256sum -c $F.sha256              # must print: OK
+adb push ~/Downloads/$F /sdcard/Download/boot_ds.img
+```
+
+**3. 用 APatch 打补丁。** 在手机上打开 APatch 管理器，点击 **Install**（补丁图标），选择 `boot_ds.img`，输入你的
+SuperKey，等待显示 "success"。（手机运行其他内核时，管理器显示 "not installed"，这是正常的。）然后取回结果：
+
+```bash
+P=$(adb shell 'ls -t /sdcard/Download/apatch_patched_*.img | head -1' | tr -d '\r'); echo "$P"
+adb pull "$P" ~/boot_ds_apatch.img
+```
+
+**4. 刷入当前槽位并重启。** 只刷 `boot`。如果想先测试而不写入，把刷机那一行换成
+`fastboot boot ~/boot_ds_apatch.img`；下次重启会回到原来的内核。
+
+```bash
+adb reboot bootloader
+fastboot getvar current-slot                          # prints: current-slot: a   (or b)
+fastboot flash boot_a ~/boot_ds_apatch.img            # use the slot printed above
+fastboot reboot
+```
+
+**5. 安装 Droidspaces。** 从 [Droidspaces 发布页](https://github.com/ravindu644/Droidspaces-OSS/releases)安装 APK，授予 root，让应用安装后端。随后应用会要求重启：
+**请重启，这是必须的**，否则容器启动后会立即退出。重启后检查内核和功能：
+
+```bash
+adb shell 'su -c "uname -r; /data/local/Droidspaces/bin/droidspaces check"'
+```
+
+预期结果：`6.12.38-android16-5-maybe-dirty-4k`，并且所有 MUST HAVE 和 RECOMMENDED 项都被找到（Macvlan 和 Process limit
+是有意缺失的）。然后在应用中创建容器，例如 Debian 13。
+
+**如果手机无法启动，或想换回原厂内核，** 请刷入第 1 步的备份：见 [F 部分](#part-f)。OTA 更新后，这个内核不再匹配手机：
+不要把它刷到其他版本上。下面的完整指南只适合想自己构建内核的人。
 
 ## 目录
 

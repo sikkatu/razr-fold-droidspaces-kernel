@@ -19,6 +19,8 @@ source tag, with step-by-step instructions to build it, test it, root it and ins
 
 The picture above is an illustration of the goal. What works today is listed right below.
 
+**Just want to use it?** You do not have to build anything: see [Quick install](#quick-install).
+
 ## Status
 
 | | |
@@ -31,6 +33,70 @@ The picture above is an illustration of the goal. What works today is listed rig
 | ✅ | Flashed permanently on the author's phone: after a normal reboot, a Debian 13 container and its terminal run from the Droidspaces app. **Install the kernel permanently and reboot before the first container start** (see [section 12](#12-if-the-container-exits-right-after-start)). |
 | ✅ | Checked inside the Debian 13 container: `systemctl is-system-running` = `running` with no failed units, SysV shared memory and semaphores can be created and removed, overlayfs and cgroup v2 are present. |
 | ✅ | Docker 26.1.5 (`docker.io` from Debian 13) runs inside the container with the `overlay2` storage driver on cgroup v2, and `docker run hello-world` works. Docker warns that memory, CPU and IO limits are unavailable: the cgroup controllers are not delegated into the container, so `--memory` and `--cpus` do not limit anything. |
+
+<a id="quick-install"></a>
+## Quick install: use the prebuilt kernel (no building)
+
+For anyone who only wants Droidspaces on this phone. The `boot.img` in the [latest release](https://github.com/sikkatu/razr-fold-droidspaces-kernel/releases/latest) is the kernel built
+by this repository, so you can skip the build machine and Parts B and C.
+
+**You need:** a razr fold on build `W3WBS36.36-123-2-1` with an unlocked bootloader (unlocking wipes the phone),
+[APatch](https://github.com/bmax121/APatch) root, a USB cable, `adb` + `fastboot` on a computer, and the [Droidspaces app](https://github.com/ravindu644/Droidspaces-OSS/releases).
+On any other build do not flash: the stock modules will not match and the phone will bootloop.
+
+**1. Check the build and back up `boot`.** The backup is your rollback.
+
+```bash
+adb devices                                         # the phone must be listed as "device"
+adb shell getprop | grep -F W3WBS36.36-123-2-1      # must print at least one line
+S=$(adb shell getprop ro.boot.slot_suffix | tr -d '\r'); echo "active slot suffix: $S"      # _a or _b
+adb shell "su -c 'dd if=/dev/block/by-name/boot$S of=/sdcard/Download/boot${S}_backup.img bs=4M'"
+adb pull /sdcard/Download/boot${S}_backup.img ~/boot${S}_backup.img && sha256sum ~/boot${S}_backup.img
+```
+
+**2. Download the image.** Get the `.img` and its `.sha256` from the [latest release](https://github.com/sikkatu/razr-fold-droidspaces-kernel/releases/latest), then verify it and copy it
+to the phone. This is the **unpatched** image; it has no root yet.
+
+```bash
+F=boot-blanc_g-W3WBS36.36-123-2-1-droidspaces.img    # the name of the file you downloaded
+cd ~/Downloads && sha256sum -c $F.sha256              # must print: OK
+adb push ~/Downloads/$F /sdcard/Download/boot_ds.img
+```
+
+**3. Patch it with APatch.** On the phone open the APatch manager, tap **Install** (patch icon), choose `boot_ds.img`,
+enter your SuperKey and wait for "success". (The manager shows "not installed" while the phone runs another kernel; that
+is normal.) Then pull the result:
+
+```bash
+P=$(adb shell 'ls -t /sdcard/Download/apatch_patched_*.img | head -1' | tr -d '\r'); echo "$P"
+adb pull "$P" ~/boot_ds_apatch.img
+```
+
+**4. Flash it to the active slot and reboot.** Flash only `boot`. To test first without writing anything, run
+`fastboot boot ~/boot_ds_apatch.img` instead of the flash line; the next reboot returns to your old kernel.
+
+```bash
+adb reboot bootloader
+fastboot getvar current-slot                          # prints: current-slot: a   (or b)
+fastboot flash boot_a ~/boot_ds_apatch.img            # use the slot printed above
+fastboot reboot
+```
+
+**5. Install Droidspaces.** Install the APK from the [Droidspaces releases](https://github.com/ravindu644/Droidspaces-OSS/releases), grant root and let the app install its
+backend. The app then asks for a reboot: **do it, it is required**, otherwise containers exit right after start. After the
+reboot check the kernel and the features:
+
+```bash
+adb shell 'su -c "uname -r; /data/local/Droidspaces/bin/droidspaces check"'
+```
+
+Expected: `6.12.38-android16-5-maybe-dirty-4k` and every MUST HAVE and RECOMMENDED item found (Macvlan and Process limit
+are missing on purpose). Then create a container in the app, for example Debian 13.
+
+**If the phone does not boot or you want the stock kernel back,** flash your backup from step 1:
+see [Part F](#9-part-f-make-it-permanent-and-roll-back). After an OTA update this kernel no longer matches the phone:
+do not flash it over a different build. The full build guide below is only for people who want to build the kernel
+themselves.
 
 ## Contents
 
